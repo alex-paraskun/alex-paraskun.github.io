@@ -267,3 +267,23 @@ courses:
         note:
           ru: Расширенная версия с разобранными примерами (3 с.)
           en: Extended version with worked examples (3 pp.)
+      - title:
+          ru: "Семинар №24. Приложения определённого интеграла"
+          en: "Seminar 24. Applications of the definite integral"
+        href: files/teaching/med-math/seminar-24.pdf
+        type: pdf
+        note:
+          ru: Конспект семинара по математике (2 с.)
+          en: Seminar notes in mathematics (2 pp.)
+    - title:
+        ru: Функции многих переменных
+        en: Functions of Several Variables
+      materials:
+      - title:
+          ru: "Семинар №25. Функции многих переменных. Частная производная"
+          en: "Seminar 25. Functions of several variables. Partial derivatives"
+        href: files/teaching/med-math/seminar-25.pdf
+        type: pdf
+        note:
+          ru: Конспект семинара по математике (2 с.)
+          en: Seminar notes in mathematics (2 pp.)
