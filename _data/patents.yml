@@ -5,7 +5,7 @@
     en: Certificate of state registration of a computer program
   title:
     ru: Калькулятор длительности рентгеновской вспышки и динамики анодного тока импульсной рентгеновской трубки
-    en: Calculator of X-ray flash duration and anode current dynamics of a pulsed X-ray tube
+    en: Calculator for X-ray flash duration and anode current dynamics in a pulsed X-ray tube
   number: "2026691864"
   holder:
     ru: Федеральное государственное бюджетное учреждение науки Институт гидродинамики им. М.А. Лаврентьева Сибирского отделения Российской академии наук
@@ -21,3 +21,13 @@
     ru: 19.10.2026
     en: 19 Oct 2026
   image: patent_2026691864.jpg
+  translation_en:
+    country: Russian Federation
+    heading: Certificate of State Registration of a Computer Program
+    holder: Federal State Budgetary Institution of Science, Lavrentyev Institute of Hydrodynamics of the Siberian Branch of the Russian Academy of Sciences (RU)
+    author: Alexandr Grigorievich Paraskun (RU)
+    filed: 8 September 2026
+    registered: 19 October 2026
+    authority: Head of the Federal Service for Intellectual Property
+    signatory: Yu. S. Zubov
+    signature_note: The original document is electronically signed.

@@ -249,3 +249,20 @@ footer a{color:var(--arc);text-decoration:none;font-family:"IBM Plex Mono",monos
 .pat-img[hidden]{display:none}
 .pat-img img{display:block;width:100%;max-width:460px;height:auto;border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 26px rgba(10,35,66,.18)}
 .pat-open{display:inline-block;margin-top:8px;font-size:.86rem;color:var(--arc-deep)}
+
+/* Certificate original and unofficial English translation */
+.pat-pair:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+.pat-pair .pat-original{min-width:0}
+.pat-pair img{max-width:100%;box-sizing:border-box}
+.pat-translation{box-sizing:border-box;background:var(--paper-2);border:1px solid var(--line);border-radius:8px;padding:22px;min-width:0;overflow-wrap:anywhere;line-height:1.45}
+.pat-translation-label{font:600 .72rem 'IBM Plex Mono',monospace;color:var(--arc-deep);margin:0 0 12px}
+.pat-translation-country{text-align:center;text-transform:uppercase;font-size:.82rem;letter-spacing:.06em;color:var(--muted);margin:16px 0 8px}
+.pat-translation h3{text-align:center;font-size:1.15rem;line-height:1.3;margin:0}
+.pat-translation-number{text-align:center;font-weight:600;margin:8px 0 20px}
+.pat-translation-title{font-weight:600;text-align:center;margin:0 0 18px}
+.pat-translation dl{margin:0;font-size:.9rem}
+.pat-translation dt{font-size:.8rem;color:var(--muted);margin-top:10px}
+.pat-translation dd{margin:2px 0 0}
+.pat-translation-sign{margin:20px 0 0;font-size:.88rem}
+.pat-translation-note{font-size:.75rem;color:var(--muted);margin:10px 0 0}
+@media(max-width:720px){.pat-pair:not([hidden]){grid-template-columns:minmax(0,1fr)}.pat-translation{padding:16px}}
