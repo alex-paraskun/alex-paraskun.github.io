@@ -8,6 +8,7 @@
   au:
     ru: Параскун А.Г., Котельникова М.С., Чигарёв М.П.
     en: Paraskun A.G., Kotelnikova M.S., Chigarev M.P.
+  library_url: 'https://e-lib.nsu.ru/dsweb/Get/Resource-9709/page00000.pdf/info'
 
 - t:
     ru: Обработка и анализ результатов физических измерений
@@ -18,7 +19,8 @@
   au:
     ru: Параскун А.Г.
     en: Paraskun A.G.
-    
+  library_url: 'https://e-lib.nsu.ru/dsweb/Get/Resource-9735/page00000.pdf/info'
+
 - t:
     ru: Численные методы решения задач электростатики
     en: Numerical methods for solving electrostatics problems
@@ -28,3 +30,4 @@
   au:
     ru: Параскун А.Г.
     en: Paraskun A.G.
+  library_url: 'https://e-lib.nsu.ru/dsweb/Get/Resource-9774/page00000.pdf/info'

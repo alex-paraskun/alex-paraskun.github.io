@@ -42,6 +42,7 @@ function pubHTML(p, i) {
   var T = I18N[LANG];
   var au = p.au ? ('<div class="pub-authors">' + markMe(p.au[LANG]) + '</div>') : '';
   var footInner = badges(p.db) + doiLink(p.doi);
+  if (p.library_url) footInner += '<a class="doi" href="' + p.library_url + '" target="_blank" rel="noopener noreferrer">' + (LANG === 'ru' ? 'Читать в ЭБ НГУ ↗' : 'Read at NSU Digital Library ↗') + '</a>';
   if (p.abs) footInner += '<button class="abs-toggle" onclick="toggleAbs(this)">▸ ' + T.abs_show + '</button>';
   var foot = footInner ? ('<div class="pub-foot">' + footInner + '</div>') : '';
   var abstract = '';
