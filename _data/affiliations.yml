@@ -25,6 +25,16 @@
     - ru: Младший научный сотрудник
       en: Junior Researcher
       current: true
+- abbr: ЦКП СКИФ / SKIF
+  org:
+    ru: Центр коллективного пользования «Сибирский кольцевой источник фотонов»
+    en: Siberian Circular Photon Source (SKIF), Shared Use Center
+  period: 2026 – now
+  flag: ru
+  positions:
+    - ru: Младший научный сотрудник
+      en: Junior Researcher
+      current: true
 - abbr: СУНЦ НГУ / SESC NSU
   org:
     ru: Специализированный учебно-научный центр НГУ
