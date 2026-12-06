@@ -9,8 +9,13 @@
         "ru": "Разрушение электродов импульсных рентгеновских трубок, электрические поля, износ анодов и высоковольтный вакуумный пробой.",
         "en": "Electrode degradation in pulsed X-ray tubes, electric fields, anode wear and high-voltage vacuum breakdown."
       },
-      "image": "31.jpeg",
-      "target": "project-1"
+      "image": "255012.jpg",
+      "target": "project-1",
+      "visual": "sem",
+      "image_label": {
+        "ru": "СЭМ: поверхность разрушенного анода",
+        "en": "SEM: surface of a degraded anode"
+      }
     },
     {
       "title": {
@@ -21,8 +26,13 @@
         "ru": "Кластеризация, сегрегация и перенос частиц под действием волн и волновой турбулентности.",
         "en": "Clustering, segregation and transport of particles under waves and wave turbulence."
       },
-      "image": "collage4.jpg",
-      "target": "project-3"
+      "image": "photo_2026-07-25_13-52-32.jpg",
+      "target": "project-3",
+      "visual": "tank",
+      "image_label": {
+        "ru": "Экспериментальный волновой бассейн",
+        "en": "Experimental wave tank"
+      }
     },
     {
       "title": {
@@ -34,7 +44,12 @@
         "en": "SPH-based numerical wave tanks and experimental validation of wave-generation models."
       },
       "image": "collage5.jpg",
-      "target": "project-2"
+      "target": "project-2",
+      "visual": "sph-panel",
+      "image_label": {
+        "ru": "Фрагмент расчёта волнового бассейна методом SPH",
+        "en": "Detail of an SPH wave-tank simulation"
+      }
     },
     {
       "title": {
@@ -46,7 +61,12 @@
         "en": "Modelling spiral and vector-inversion generators for pulsed X-ray sources."
       },
       "image": "collage6.jpg",
-      "target": "project-4"
+      "target": "project-4",
+      "visual": "magnetic-panel",
+      "image_label": {
+        "ru": "Расчёт распределения магнитной индукции",
+        "en": "Computed magnetic flux density distribution"
+      }
     }
   ],
   "news": [

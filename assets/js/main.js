@@ -65,7 +65,9 @@ function renderHighlights() {
   function href(x) { return x.charAt(0) === '#' ? x : DATA.PROJECT_URL + '#' + x; }
   function picture(name, alt) { return '<img src="' + IMG(name) + '" alt="' + alt.replace(/"/g, '&quot;') + '" loading="lazy">'; }
   $('#research-grid').innerHTML = (H.research || []).map(function(x) {
-    return '<article class="research-card">' + picture(x.image, x.title[LANG]) + '<div class="feature-body"><h3>' + x.title[LANG] + '</h3><p>' + x.desc[LANG] + '</p><a class="feature-link" href="' + href(x.target) + '">' + T.research_link + '</a></div></article>';
+    var label = x.image_label ? x.image_label[LANG] : x.title[LANG];
+    var visual = '<figure class="research-figure"><div class="research-visual visual-' + (x.visual || 'default') + '"><div class="research-image-window">' + picture(x.image, label) + '</div></div><figcaption>' + label + '</figcaption></figure>';
+    return '<article class="research-card">' + visual + '<div class="feature-body"><h3>' + x.title[LANG] + '</h3><p>' + x.desc[LANG] + '</p><a class="feature-link" href="' + href(x.target) + '">' + T.research_link + '</a></div></article>';
   }).join('');
   $('#news-list').innerHTML = (H.news || []).map(function(x) {
     return '<article class="news-item"><div class="news-date">' + x.date[LANG] + '</div><h3>' + x.title[LANG] + '</h3><p>' + x.desc[LANG] + '</p><a class="feature-link" href="' + x.href + '">' + T.research_link + '</a></article>';
