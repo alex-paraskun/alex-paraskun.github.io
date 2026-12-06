@@ -4,9 +4,9 @@
   --hot:#e8794a; --line:#d7dee1; --line-dark:rgba(255,255,255,.12);
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;font-size:17px}
 body{margin:0;background:var(--paper);color:var(--graphite);
-  font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:1rem;line-height:1.65;-webkit-font-smoothing:antialiased}
 .mono{font-family:"IBM Plex Mono",monospace}
 a{color:inherit}
 h1,h2,h3{font-family:"Space Grotesk",sans-serif;font-weight:600;line-height:1.1;margin:0}
@@ -266,3 +266,13 @@ footer a{color:var(--arc);text-decoration:none;font-family:"IBM Plex Mono",monos
 .pat-translation-sign{margin:20px 0 0;font-size:.88rem}
 .pat-translation-note{font-size:.75rem;color:var(--muted);margin:10px 0 0}
 @media(max-width:720px){.pat-pair:not([hidden]){grid-template-columns:minmax(0,1fr)}.pat-translation{padding:16px}}
+
+/* Readability: increase small text on profile and course pages. */
+.card .sub,.sec-idx,.sec-count,.pub-n,.slist .idx{font-size:14px}
+.pub-authors,.pub-venue,.slist .m{font-size:.95rem}
+.doi,.abs-toggle{font-size:13px}
+.badge,.tag,.stat .l{font-size:12px}
+.morebtn,.chip,.eyebrow{font-size:13px}
+.topnav a{font-size:13px}
+.pat-translation dt{font-size:.85rem}
+.pat-translation-note{font-size:.8rem}
