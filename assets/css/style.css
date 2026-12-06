@@ -380,3 +380,21 @@ footer .foot-wrap .mono{color:#c4d7e8!important}
 .research-back{font-size:.84rem;color:var(--arc-deep);text-decoration:none;font-weight:600}
 .research-back:hover{text-decoration:underline}
 @media(max-width:680px){.research-main{padding-top:28px;padding-bottom:36px}.research-index-list,.academic-project-detail,.academic-figure-grid{grid-template-columns:1fr}.academic-project-head{padding:22px 18px;grid-template-columns:25px 1fr;gap:8px}.academic-project-content{padding:20px 18px}.academic-figure-grid figure>a{min-height:0}.academic-figure-grid img{max-height:440px}}
+
+/* Two-column academic project catalogue */
+.research-page .research-main{max-width:1320px}
+.research-page #proj-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}
+.research-page .academic-project{min-width:0;margin-bottom:0;overflow:visible}
+.research-page .academic-project-head{padding:24px 24px 20px;grid-template-columns:28px minmax(0,1fr);gap:12px;border-radius:11px 11px 0 0}
+.research-page .academic-project h2{font-size:clamp(1.25rem,2vw,1.6rem)}
+.research-page .academic-project-content{padding:22px 24px 26px;min-width:0}
+.research-page .academic-project-detail{grid-template-columns:minmax(0,1fr);gap:16px}
+.research-page .academic-figure-grid{grid-template-columns:minmax(0,1fr);gap:14px}
+.research-page .academic-figure-grid figure,
+.research-page .academic-figure-grid figure:only-child{max-width:none;width:100%;min-width:0}
+.research-page .academic-figure-grid figure>a{display:block;min-height:0;padding:8px;flex:none}
+.research-page .academic-figure-grid img,
+.research-page .academic-figure-grid figure:only-child img{width:100%;height:auto;max-width:100%;max-height:none;object-fit:contain}
+.research-page .academic-references{overflow-wrap:anywhere}
+@media(max-width:850px){.research-page #proj-list{grid-template-columns:minmax(0,1fr);gap:20px}.research-page .academic-project-detail{grid-template-columns:repeat(2,minmax(0,1fr))}.research-page .academic-figure-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.research-page .academic-project-head{padding:20px 16px;gap:8px}.research-page .academic-project-content{padding:18px 16px 22px}.research-page .academic-project-detail,.research-page .academic-figure-grid{grid-template-columns:minmax(0,1fr)}}
