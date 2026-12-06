@@ -1,5 +1,6 @@
 var I18N = {
   ru: {
+    news_h: 'Последние новости', selected_h: 'Избранные публикации', all_pubs: 'Все публикации →', focus_more: 'Подробнее о научных интересах', cv_view: 'Академическое CV →', cv_download: 'Скачать CV (HTML) ↓', research_link: 'Подробнее →',
     brand: 'ПАРАСКУН <b>А.Г.</b>', nav_focus: 'Направление', nav_edu: 'Образование', nav_pubs: 'Публикации',
     nav_teach: 'Преподавание', nav_activity: 'Деятельность', nav_projects: 'Проекты →', nav_calculator: 'Калькулятор →', nav_electrostatics: 'Электростатика →', nav_teaching_materials: 'Материалы к курсам →',
     edu_h: 'Образование', qual_h: 'Квалификационные работы', aff_h: 'Аффилиации',
@@ -13,6 +14,7 @@ var I18N = {
     
   },
   en: {
+    news_h: 'Latest news', selected_h: 'Selected publications', all_pubs: 'All publications →', focus_more: 'More about research interests', cv_view: 'Academic CV →', cv_download: 'Download CV (HTML) ↓', research_link: 'Explore research →',
     brand: 'PARASKUN <b>A.G.</b>', nav_focus: 'Focus', nav_edu: 'Education', nav_pubs: 'Publications',
     nav_teach: 'Teaching', nav_activity: 'Activity', nav_projects: 'Projects →', nav_calculator: 'Calculator →', nav_electrostatics: 'Electrostatics →', nav_teaching_materials: 'Course materials →',
     edu_h: 'Education', qual_h: 'Qualification works', aff_h: 'Affiliations',
@@ -55,9 +57,31 @@ function pubHTML(p, i) {
     '<div class="pub-title">' + p.t[LANG] + '</div>' + au + '<div class="pub-venue">' + p.v[LANG] + '</div>' + foot + abstract + '</div></div>';
 }
 
+function renderHighlights() {
+  var H = DATA.HIGHLIGHTS || {}, T = I18N[LANG];
+  var cv = LANG === 'ru' ? DATA.CV_RU : DATA.CV_EN;
+  $('#cv-link').href = cv;
+  $('#cv-download').href = cv;
+  function href(x) { return x.charAt(0) === '#' ? x : DATA.PROJECT_URL + '#' + x; }
+  function picture(name, alt) { return '<img src="' + IMG(name) + '" alt="' + alt.replace(/"/g, '&quot;') + '" loading="lazy">'; }
+  $('#research-grid').innerHTML = (H.research || []).map(function(x) {
+    return '<article class="research-card">' + picture(x.image, x.title[LANG]) + '<div class="feature-body"><h3>' + x.title[LANG] + '</h3><p>' + x.desc[LANG] + '</p><a class="feature-link" href="' + href(x.target) + '">' + T.research_link + '</a></div></article>';
+  }).join('');
+  $('#news-list').innerHTML = (H.news || []).map(function(x) {
+    return '<article class="news-item"><div class="news-date">' + x.date[LANG] + '</div><h3>' + x.title[LANG] + '</h3><p>' + x.desc[LANG] + '</p><a class="feature-link" href="' + x.href + '">' + T.research_link + '</a></article>';
+  }).join('');
+  $('#selected-grid').innerHTML = (H.selected || []).map(function(x) {
+    var p = (DATA.ARTICLES || []).find(function(a){return a.doi === x.doi;});
+    if (!p) return '';
+    var alt = x.image_label[LANG];
+    return '<article class="selected-card">' + picture(x.image, alt) + '<div class="image-note">' + alt + '</div><div class="feature-body"><div class="selected-venue">' + p.v[LANG] + '</div><h3>' + p.t[LANG] + '</h3><p>' + x.desc[LANG] + '</p><div class="selected-links">' + doiLink(p.doi) + '<a class="feature-link" href="#articles">' + T.all_pubs + '</a></div></div></article>';
+  }).join('');
+}
+
 function render() {
   var T = I18N[LANG];
   applyI18n();
+  renderHighlights();
   var P = DATA.PROFILE || { name: {}, eyebrow: {}, role: {}, ids: {} };
   document.title = P.name[LANG] || 'Профиль';
 

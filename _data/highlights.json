@@ -1,0 +1,137 @@
+{
+  "research": [
+    {
+      "title": {
+        "ru": "Импульсная электрофизика",
+        "en": "Pulsed power and vacuum breakdown"
+      },
+      "desc": {
+        "ru": "Разрушение электродов импульсных рентгеновских трубок, электрические поля, износ анодов и высоковольтный вакуумный пробой.",
+        "en": "Electrode degradation in pulsed X-ray tubes, electric fields, anode wear and high-voltage vacuum breakdown."
+      },
+      "image": "31.jpeg",
+      "target": "project-1"
+    },
+    {
+      "title": {
+        "ru": "Гидродинамика и нелинейные волны",
+        "en": "Fluid dynamics and nonlinear waves"
+      },
+      "desc": {
+        "ru": "Кластеризация, сегрегация и перенос частиц под действием волн и волновой турбулентности.",
+        "en": "Clustering, segregation and transport of particles under waves and wave turbulence."
+      },
+      "image": "collage4.jpg",
+      "target": "project-3"
+    },
+    {
+      "title": {
+        "ru": "Вычислительная физика",
+        "en": "Computational physics"
+      },
+      "desc": {
+        "ru": "Численный волновой бассейн на основе SPH и экспериментальная проверка моделей генерации волн.",
+        "en": "SPH-based numerical wave tanks and experimental validation of wave-generation models."
+      },
+      "image": "collage5.jpg",
+      "target": "project-2"
+    },
+    {
+      "title": {
+        "ru": "Высоковольтные генераторы",
+        "en": "High-voltage pulse generators"
+      },
+      "desc": {
+        "ru": "Моделирование спиральных и векторно-инверсионных генераторов для импульсных источников рентгеновского излучения.",
+        "en": "Modelling spiral and vector-inversion generators for pulsed X-ray sources."
+      },
+      "image": "collage6.jpg",
+      "target": "project-4"
+    }
+  ],
+  "news": [
+    {
+      "date": {
+        "ru": "2026",
+        "en": "2026"
+      },
+      "title": {
+        "ru": "Новая научная аффилиация",
+        "en": "New research affiliation"
+      },
+      "desc": {
+        "ru": "Младший научный сотрудник ЦКП СКИФ.",
+        "en": "Junior Researcher at the Siberian Circular Photon Source (SKIF)."
+      },
+      "href": "#affil"
+    },
+    {
+      "date": {
+        "ru": "Ноябрь 2026",
+        "en": "November 2026"
+      },
+      "title": {
+        "ru": "Статья в Review of Scientific Instruments",
+        "en": "Paper in Review of Scientific Instruments"
+      },
+      "desc": {
+        "ru": "Одновременное восстановление спектра излучения и динамики анодного тока наносекундных рентгеновских трубок.",
+        "en": "Simultaneous reconstruction of emission spectra and anode current dynamics in nanosecond X-ray tubes."
+      },
+      "href": "https://doi.org/10.1063/5.0349535"
+    },
+    {
+      "date": {
+        "ru": "19 октября 2026",
+        "en": "19 October 2026"
+      },
+      "title": {
+        "ru": "Регистрация программы для ЭВМ",
+        "en": "Computer program registration"
+      },
+      "desc": {
+        "ru": "Свидетельство № 2026691864 на калькулятор длительности рентгеновской вспышки и динамики анодного тока.",
+        "en": "Certificate No. 2026691864 for the X-ray flash duration and anode current dynamics calculator."
+      },
+      "href": "#patents"
+    }
+  ],
+  "selected": [
+    {
+      "doi": "10.1063/5.0349535",
+      "image": "spectrum-method.svg",
+      "image_label": {
+        "ru": "Схема метода (не график экспериментальных данных)",
+        "en": "Method schematic (not experimental data)"
+      },
+      "desc": {
+        "ru": "Метод разложения по базисным импульсам с кинематической регуляризацией для восстановления спектра и временной динамики тока.",
+        "en": "Basis-pulse decomposition with kinematic regularization for reconstructing the emission spectrum and time-dependent current."
+      }
+    },
+    {
+      "doi": "10.1002/xrs.70125",
+      "image": "255012.jpg",
+      "image_label": {
+        "ru": "Иллюстрация из раздела публикаций",
+        "en": "Illustration from the publications section"
+      },
+      "desc": {
+        "ru": "Экспериментальное исследование звездообразных канавок и влияния деградации анода на характеристики рентгеновской трубки.",
+        "en": "Experimental study of starlike grooves and the effect of anode degradation on X-ray tube performance."
+      }
+    },
+    {
+      "doi": "10.1063/5.0276981",
+      "image": "2007.jpg",
+      "image_label": {
+        "ru": "Иллюстрация из раздела публикаций",
+        "en": "Illustration from the publications section"
+      },
+      "desc": {
+        "ru": "Моделирование усиления электрического поля при износе анода и исследование образования микрокапель расплава вольфрама.",
+        "en": "Modelling electric-field intensification during anode wear and investigating tungsten melt microdroplet formation."
+      }
+    }
+  ]
+}

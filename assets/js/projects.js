@@ -28,7 +28,7 @@ function render() {
   $('#proj-list').innerHTML = list.map(function (p, i) {
     var files = (p.files && p.files.length) ?
       '<div class="proj-files"><div class="flabel">' + T.files + '</div>' + p.files.map(fileHTML).join('') + '</div>' : '';
-    return '<article class="proj">' + carouselHTML(p.photos) +
+    return '<article class="proj" id="project-' + (i + 1) + '">' + carouselHTML(p.photos) +
       '<div class="proj-body"><div class="proj-idx">' + String(i + 1).padStart(2, '0') + ' / ' + String(list.length).padStart(2, '0') + '</div>' +
       '<h2>' + p.title[LANG] + '</h2><p class="proj-desc">' + p.desc[LANG] + '</p>' + files + '</div></article>';
   }).join('');

@@ -12,6 +12,7 @@
 <div class="topbar">
   <a class="brand" href="{{ '/' | relative_url }}" data-i18n="brand">ПАРАСКУН <b>А.Г.</b></a>
   <nav class="topnav">
+    <a href="#focus" data-i18n="nav_focus">Направления</a>
     <a href="#affil" data-i18n="aff_h">Аффилиации</a>
     <a href="#education" data-i18n="nav_edu">Образование</a>
     <a href="#articles" data-i18n="nav_pubs">Публикации</a>
@@ -41,6 +42,7 @@
       <h1 data-bind="name"></h1>
       <p class="role" data-bind="role"></p>
       <div class="hero-meta" id="hero-meta"></div>
+      <div class="hero-actions"><a class="hero-cv" id="cv-link" href="{{ '/cv-ru.html' | relative_url }}" data-i18n="cv_view">Академическое CV →</a><a class="hero-cv-download" id="cv-download" href="{{ '/cv-ru.html' | relative_url }}" download data-i18n="cv_download">Скачать CV (HTML) ↓</a></div>
     </div>
     <div class="hero-photo" id="hero-photo"></div>
   </div>
@@ -49,11 +51,21 @@
 <div class="readout"><div class="readout-wrap" id="readout"></div></div>
 
 <main>
+  <section class="section featured-section" id="news">
+    <div class="sec-head"><h2 data-i18n="news_h">Последние новости</h2></div>
+    <div id="news-list" class="news-grid"></div>
+  </section>
   <section class="section" id="focus">
     <div class="sec-head"><span class="sec-idx">01</span><h2 data-bind="focus_h"></h2></div>
-    <p class="lead" data-bind="focus_text"></p>
+    <div class="research-grid" id="research-grid"></div>
+    <details class="focus-details"><summary data-i18n="focus_more">Подробнее о научных интересах</summary><p class="lead" data-bind="focus_text"></p></details>
   </section>
   
+  <section class="section featured-section" id="selected">
+    <div class="sec-head"><h2 data-i18n="selected_h">Избранные публикации</h2></div>
+    <div class="selected-grid" id="selected-grid"></div>
+    <a class="feature-link" href="#articles" data-i18n="all_pubs">Все публикации →</a>
+  </section>
  <section class="section" id="affil">
     <div class="sec-head"><span class="sec-idx">02</span><h2 data-i18n="aff_h">Аффилиации</h2></div>
     <div class="grid2" id="aff-grid"></div>
@@ -165,6 +177,10 @@ var DATA = {
   TEACHING:   {{ site.data.teaching     | jsonify }},
   REVIEWS:    {{ site.data.reviews      | jsonify }},
   ACTIVITY:   {{ site.data.activity     | jsonify }},
+  HIGHLIGHTS: {{ site.data.highlights | jsonify }},
+  CV_RU: {{ '/cv-ru.html' | relative_url | jsonify }},
+  CV_EN: {{ '/cv-en.html' | relative_url | jsonify }},
+  PROJECT_URL: {{ '/projects.html' | relative_url | jsonify }},
   IMG_BASE:   {{ '/images/' | relative_url | jsonify }}
 };
 </script>
