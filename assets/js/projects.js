@@ -1,45 +1,36 @@
 var I18N = {
-  ru: {
-    back: 'Профиль', back_full: '← Вернуться к профилю', nav_focus: 'Направление', nav_pubs: 'Публикации',
-    eyebrow: 'Исследовательские проекты', title: 'Проекты',
-    intro: 'Ключевые направления работы: от импульсной рентгеновской техники до численного моделирования волновых процессов. К каждому проекту — фотографии и ссылки на публикации.',
-    files: 'Публикации и файлы', foot_org: 'Институт гидродинамики им. М. А. Лаврентьева СО РАН · НГУ',
-    more: 'Показать все', less: 'Свернуть', abs_show: 'Аннотация', abs_hide: 'Свернуть'
-  },
-  en: {
-    back: 'Profile', back_full: '← Back to profile', nav_focus: 'Focus', nav_pubs: 'Publications',
-    eyebrow: 'Research projects', title: 'Projects',
-    intro: 'Key lines of work, from pulsed X-ray technology to numerical modelling of wave processes. Each project comes with photos and links to publications.',
-    files: 'Publications & files', foot_org: 'Lavrentyev Institute of Hydrodynamics SB RAS · Novosibirsk State University',
-    more: 'Show all', less: 'Collapse', abs_show: 'Abstract', abs_hide: 'Collapse'
-  }
+  ru: {back:'Профиль',back_full:'← Вернуться к профилю',nav_focus:'Направления',nav_pubs:'Публикации',eyebrow:'Экспериментальная и вычислительная физика',title:'Научные исследования',intro:'Научные задачи, методы, экспериментальные установки и результаты исследований.',index_h:'Научные направления',question:'Исследовательский вопрос',methods:'Методы исследования',results:'Основные результаты',work:'Текущая работа',figures:'Научные иллюстрации',files:'Связанные публикации',fig:'Рис.',top:'↑ К списку направлений',foot_org:'Институт гидродинамики им. М. А. Лаврентьева СО РАН · НГУ · ЦКП СКИФ'},
+  en: {back:'Profile',back_full:'← Back to profile',nav_focus:'Research areas',nav_pubs:'Publications',eyebrow:'Experimental and computational physics',title:'Research',intro:'Research questions, methods, experimental facilities and scientific results.',index_h:'Research areas',question:'Research question',methods:'Research methods',results:'Key results',work:'Current work',figures:'Scientific illustrations',files:'Related publications',fig:'Fig.',top:'↑ Back to research areas',foot_org:'Lavrentyev Institute of Hydrodynamics SB RAS · NSU · SKIF'}
 };
-
-function fileHTML(f) {
-  return '<a href="' + f.href + '" target="_blank" rel="noopener"><span class="ic">↓</span><span>' + f.label + '</span><span class="ar">→</span></a>';
+function local(v){return v && (v[LANG] || v.en || v.ru) || '';}
+function esc(v){return String(v == null ? '' : v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
+function number(i){return String(i+1).padStart(2,'0');}
+function referenceHTML(doi){
+  var a=(DATA.ARTICLES || []).find(function(x){return x.doi===doi;});
+  if(!a)return '';
+  return '<li><div class="research-reference"><span class="reference-authors">'+esc(local(a.au))+'</span> <a href="https://doi.org/'+esc(doi)+'" target="_blank" rel="noopener noreferrer">'+esc(local(a.t))+'</a><span class="reference-venue">'+esc(local(a.v))+'</span><a class="doi" href="https://doi.org/'+esc(doi)+'" target="_blank" rel="noopener noreferrer">DOI: '+esc(doi)+'</a></div></li>';
 }
-function render() {
-  var T = I18N[LANG];
-  applyI18n();
-  var name = (DATA.PROFILE && DATA.PROFILE.name[LANG]) || '';
-  document.title = (LANG === 'ru' ? 'Проекты' : 'Projects') + ' — ' + name;
-  var fn = $('#foot-name'); if (fn) fn.textContent = name;
-  var list = DATA.PROJECTS || [];
-  $('#proj-list').innerHTML = list.map(function (p, i) {
-    var files = (p.files && p.files.length) ?
-      '<div class="proj-files"><div class="flabel">' + T.files + '</div>' + p.files.map(fileHTML).join('') + '</div>' : '';
-    return '<article class="proj" id="project-' + (i + 1) + '">' + carouselHTML(p.photos) +
-      '<div class="proj-body"><div class="proj-idx">' + String(i + 1).padStart(2, '0') + ' / ' + String(list.length).padStart(2, '0') + '</div>' +
-      '<h2>' + p.title[LANG] + '</h2><p class="proj-desc">' + p.desc[LANG] + '</p>' + files + '</div></article>';
+function render(){
+  var T=I18N[LANG];applyI18n();
+  var name=local(DATA.PROFILE.name);document.title=T.title+' — '+name;
+  $('#foot-name').textContent=name;
+  $('#research-summary').textContent=local(DATA.FOCUS.text).replace(/\*\*/g,'');
+  var list=DATA.PROJECTS || [], ds=DATA.DETAILS || [];
+  $('#project-index').innerHTML=list.map(function(p,i){var d=ds[i]||{};return '<a href="#project-'+(i+1)+'"><span class="research-num">'+number(i)+'</span><span>'+esc(local(d.short||p.title))+'</span><span aria-hidden="true">↗</span></a>';}).join('');
+  $('#proj-list').innerHTML=list.map(function(p,i){
+    var d=ds[i]||{}, id='project-'+(i+1);
+    var methods=(d.methods||[]).map(function(m){return '<li>'+esc(local(m))+'</li>';}).join('');
+    var figs=(d.figures||[]).map(function(f,j){var src=IMG(f.image), cap=local(f.caption);return '<figure><a href="'+esc(src)+'" target="_blank" rel="noopener noreferrer"><img src="'+esc(src)+'" alt="'+esc(cap)+'" loading="lazy"></a><figcaption><strong>'+T.fig+' '+(i+1)+'.'+(j+1)+'.</strong> '+esc(cap)+'</figcaption></figure>';}).join('');
+    var refs=(d.dois||[]).map(referenceHTML).join('');
+    return '<article class="academic-project" id="'+id+'" aria-labelledby="'+id+'-title"><header class="academic-project-head"><span class="research-num">'+number(i)+'</span><div><div class="research-field">'+esc(local(d.field))+'</div><h2 id="'+id+'-title">'+esc(local(p.title))+'</h2></div></header>'+
+      '<div class="academic-project-content"><p class="project-overview">'+esc(local(p.desc))+'</p>'+
+      '<div class="academic-project-detail"><section><h3>'+T.question+'</h3><p>'+esc(local(d.question))+'</p></section><section><h3>'+T.methods+'</h3><ul>'+methods+'</ul></section></div>'+
+      '<section class="academic-results"><h3>'+(d.ongoing?T.work:T.results)+'</h3><p>'+esc(local(d.result))+'</p></section>'+
+      (figs?'<section class="academic-figures"><h3>'+T.figures+'</h3><div class="academic-figure-grid">'+figs+'</div></section>':'')+
+      (refs?'<section class="academic-references"><h3>'+T.files+'</h3><ol>'+refs+'</ol></section>':'')+
+      '<a class="research-back" href="#research-index">'+T.top+'</a></div></article>';
   }).join('');
-  initCarousels();
+  if(location.hash && /^#project-[0-9]+$/.test(location.hash)){var el=document.getElementById(location.hash.slice(1));if(el)el.scrollIntoView();}
 }
-
-function buildWave() {
-  var path = document.querySelector('.wave path'); if (!path) return;
-  var W = 1440, H = 220, mid = H * 0.55, d = 'M0 ' + mid;
-  for (var x = 0; x <= W; x += 4) { var t = x / W; var y = mid - Math.sin(t * Math.PI * 9) * 90 * Math.exp(-t * 2.4); d += ' L' + x + ' ' + y.toFixed(1); }
-  path.setAttribute('d', d);
-}
-buildWave();
-boot();
+function buildWave(){var path=document.querySelector('.wave path');if(!path)return;var W=1440,H=220,mid=H*.55,d='M0 '+mid;for(var x=0;x<=W;x+=4){var t=x/W,y=mid-Math.sin(t*Math.PI*9)*90*Math.exp(-t*2.4);d+=' L'+x+' '+y.toFixed(1);}path.setAttribute('d',d);}
+buildWave();boot();

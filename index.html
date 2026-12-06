@@ -12,7 +12,6 @@
 <div class="topbar">
   <a class="brand" href="{{ '/' | relative_url }}" data-i18n="brand">ПАРАСКУН <b>А.Г.</b></a>
   <nav class="topnav">
-    <a href="#focus" data-i18n="nav_focus">Направления</a>
     <a href="#affil" data-i18n="aff_h">Аффилиации</a>
     <a href="#education" data-i18n="nav_edu">Образование</a>
     <a href="#articles" data-i18n="nav_pubs">Публикации</a>
@@ -42,7 +41,7 @@
       <h1 data-bind="name"></h1>
       <p class="role" data-bind="role"></p>
       <div class="hero-meta" id="hero-meta"></div>
-      <div class="hero-actions"><a class="hero-cv" id="cv-link" href="{{ '/cv-ru.html' | relative_url }}" data-i18n="cv_view">Академическое CV →</a><a class="hero-cv-download" id="cv-download" href="{{ '/cv-ru.html' | relative_url }}" download data-i18n="cv_download">Скачать CV (HTML) ↓</a></div>
+      <div class="hero-actions"><a class="hero-cv" href="{{ '/projects.html' | relative_url }}" data-i18n="nav_projects">Проекты →</a><a class="hero-cv" id="cv-link" href="{{ '/cv-ru.html' | relative_url }}" data-i18n="cv_view">Академическое CV →</a><a class="hero-cv-download" id="cv-download" href="{{ '/cv-ru.html' | relative_url }}" download data-i18n="cv_download">Скачать CV (HTML) ↓</a></div>
     </div>
     <div class="hero-photo" id="hero-photo"></div>
   </div>
@@ -55,79 +54,74 @@
     <div class="sec-head"><h2 data-i18n="news_h">Последние новости</h2></div>
     <div id="news-list" class="news-grid"></div>
   </section>
-  <section class="section" id="focus">
-    <div class="sec-head"><span class="sec-idx">01</span><h2 data-bind="focus_h"></h2></div>
-    <div class="research-grid" id="research-grid"></div>
-    <details class="focus-details"><summary data-i18n="focus_more">Подробнее о научных интересах</summary><p class="lead" data-bind="focus_text"></p></details>
-  </section>
-  
+
   <section class="section featured-section" id="selected">
     <div class="sec-head"><h2 data-i18n="selected_h">Избранные публикации</h2></div>
     <div class="selected-grid" id="selected-grid"></div>
     <a class="feature-link" href="#articles" data-i18n="all_pubs">Все публикации →</a>
   </section>
  <section class="section" id="affil">
-    <div class="sec-head"><span class="sec-idx">02</span><h2 data-i18n="aff_h">Аффилиации</h2></div>
+    <div class="sec-head"><span class="sec-idx">01</span><h2 data-i18n="aff_h">Аффилиации</h2></div>
     <div class="grid2" id="aff-grid"></div>
   </section>
   
   <section class="section" id="education">
-    <div class="sec-head"><span class="sec-idx">03</span><h2 data-i18n="edu_h">Образование</h2></div>
+    <div class="sec-head"><span class="sec-idx">02</span><h2 data-i18n="edu_h">Образование</h2></div>
     <div class="grid2" id="edu-grid"></div>
   </section>
 
   <section class="section" id="quals">
-    <div class="sec-head"><span class="sec-idx">04</span><h2 data-i18n="qual_h">Квалификационные работы</h2></div>
+    <div class="sec-head"><span class="sec-idx">03</span><h2 data-i18n="qual_h">Квалификационные работы</h2></div>
     <ul class="slist" id="qual-list"></ul>
   </section>
 
  
 
   <section class="section" id="articles">
-    <div class="sec-head"><span class="sec-idx">05</span><h2 data-i18n="art_h">Статьи в журналах</h2><span class="sec-count" id="art-c"></span></div>
+    <div class="sec-head"><span class="sec-idx">04</span><h2 data-i18n="art_h">Статьи в журналах</h2><span class="sec-count" id="art-c"></span></div>
     <div class="pubwrap collapsed" id="articles-list"></div>
     <button class="morebtn" data-target="articles-list" onclick="toggleMore(this)">Show more</button>
   </section>
 
   <section class="section" id="books">
-    <div class="sec-head"><span class="sec-idx">06</span><h2 data-i18n="book_h">Книги</h2><span class="sec-count" id="book-c"></span></div>
+    <div class="sec-head"><span class="sec-idx">05</span><h2 data-i18n="book_h">Книги</h2><span class="sec-count" id="book-c"></span></div>
     <div class="pubwrap" id="book-list"></div>
   </section>
 
   <section class="section" id="patents">
-    <div class="sec-head"><span class="sec-idx">07</span><h2 data-i18n="patents_h">Патенты</h2><span class="sec-count" id="patents-c"></span></div>
+    <div class="sec-head"><span class="sec-idx">06</span><h2 data-i18n="patents_h">Патенты</h2><span class="sec-count" id="patents-c"></span></div>
     <ul class="slist patlist" id="patents-list"></ul>
   </section>
 
   <section class="section" id="proceedings">
-    <div class="sec-head"><span class="sec-idx">08</span><h2 data-i18n="proc_h">Статьи в сборниках</h2><span class="sec-count" id="proc-c"></span></div>
+    <div class="sec-head"><span class="sec-idx">07</span><h2 data-i18n="proc_h">Статьи в сборниках</h2><span class="sec-count" id="proc-c"></span></div>
     <div class="pubwrap" id="proc-list"></div>
   </section>
 
   <section class="section" id="abstracts">
-    <div class="sec-head"><span class="sec-idx">09</span><h2 data-i18n="abs_h">Тезисы докладов</h2><span class="sec-count" id="abs-c"></span></div>
+    <div class="sec-head"><span class="sec-idx">08</span><h2 data-i18n="abs_h">Тезисы докладов</h2><span class="sec-count" id="abs-c"></span></div>
     <div class="pubwrap collapsed" id="abs-list"></div>
     <button class="morebtn" data-target="abs-list" onclick="toggleMore(this)">Show more</button>
   </section>
 
   <section class="section" id="conf">
-    <div class="sec-head"><span class="sec-idx">10</span><h2 data-i18n="conf_h">Доклады на конференциях</h2><span class="sec-count" id="conf-c"></span></div>
+    <div class="sec-head"><span class="sec-idx">09</span><h2 data-i18n="conf_h">Доклады на конференциях</h2><span class="sec-count" id="conf-c"></span></div>
     <div class="pubwrap collapsed" id="conf-list"></div>
     <button class="morebtn" data-target="conf-list" onclick="toggleMore(this)">Show more</button>
   </section>
   
   <section class="section" id="awards">
-    <div class="sec-head"><span class="sec-idx">11</span><h2 data-i18n="awards_h">Награды и членства</h2><span class="sec-count" id="awards-c"></span></div>
+    <div class="sec-head"><span class="sec-idx">10</span><h2 data-i18n="awards_h">Награды и членства</h2><span class="sec-count" id="awards-c"></span></div>
     <ul class="slist" id="awards-list"></ul>
   </section>
   
   <section class="section" id="misc">
-    <div class="sec-head"><span class="sec-idx">12</span><h2 data-i18n="misc_h">Выступления в СМИ</h2></div>
+    <div class="sec-head"><span class="sec-idx">11</span><h2 data-i18n="misc_h">Выступления в СМИ</h2></div>
     <ul class="slist" id="media-list" style="margin-top:22px"></ul>
   </section>
 
   <section class="section" id="teaching">
-    <div class="sec-head"><span class="sec-idx">13</span><h2 data-i18n="teach_h">Преподавание курсов</h2><span class="sec-count" id="teach-c"></span></div>
+    <div class="sec-head"><span class="sec-idx">12</span><h2 data-i18n="teach_h">Преподавание курсов</h2><span class="sec-count" id="teach-c"></span></div>
     <div class="teach-wrap" id="teach-wrap">
       <ul class="slist" id="teach-list"></ul>
       <div class="teach-photos" id="teach-carousel"></div>
@@ -161,7 +155,6 @@
 <script>
 var DATA = {
   PROFILE:    {{ site.data.profile      | jsonify }},
-  FOCUS:      {{ site.data.focus        | jsonify }},
   EDU:        {{ site.data.education    | jsonify }},
   QUALS:      {{ site.data.quals        | jsonify }},
   AFF:        {{ site.data.affiliations | jsonify }},
@@ -180,7 +173,6 @@ var DATA = {
   HIGHLIGHTS: {{ site.data.highlights | jsonify }},
   CV_RU: {{ '/cv-ru.html' | relative_url | jsonify }},
   CV_EN: {{ '/cv-en.html' | relative_url | jsonify }},
-  PROJECT_URL: {{ '/projects.html' | relative_url | jsonify }},
   IMG_BASE:   {{ '/images/' | relative_url | jsonify }}
 };
 </script>

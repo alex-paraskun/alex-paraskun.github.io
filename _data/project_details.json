@@ -1,0 +1,252 @@
+[
+  {
+    "short": {
+      "ru": "Импульсная электрофизика",
+      "en": "Pulsed power and vacuum breakdown"
+    },
+    "field": {
+      "ru": "Физика высоковольтного вакуумного разряда",
+      "en": "High-voltage vacuum discharge physics"
+    },
+    "question": {
+      "ru": "Какие механизмы определяют деградацию поверхности анода и как она влияет на характеристики рентгеновского импульса?",
+      "en": "What mechanisms govern anode surface degradation, and how does degradation affect X-ray pulse characteristics?"
+    },
+    "methods": [
+      {
+        "ru": "Сканирующая электронная микроскопия",
+        "en": "Scanning electron microscopy"
+      },
+      {
+        "ru": "Численное моделирование электрического поля",
+        "en": "Numerical electric-field modelling"
+      },
+      {
+        "ru": "Измерения дозы и анализ спектров",
+        "en": "Dose measurements and spectral analysis"
+      }
+    ],
+    "result": {
+      "ru": "Исследованы звездообразные канавки и микрокапли расплава на анодах; предложена методика моделирования электрического поля на разных этапах эксплуатации трубки.",
+      "en": "Starlike grooves and melt microdroplets on anodes were investigated; a method for modelling the electric field at different stages of tube operation was proposed."
+    },
+    "figures": [
+      {
+        "image": "255012.jpg",
+        "caption": {
+          "ru": "СЭМ-изображение разрушенного анода.",
+          "en": "SEM image of a degraded anode."
+        }
+      },
+      {
+        "image": "anode1.png",
+        "caption": {
+          "ru": "Расчётное распределение напряжённости электрического поля.",
+          "en": "Computed electric-field magnitude distribution."
+        }
+      },
+      {
+        "image": "2007.jpg",
+        "caption": {
+          "ru": "СЭМ-изображение микрокапель на поверхности анода.",
+          "en": "SEM image of microdroplets on the anode surface."
+        }
+      }
+    ],
+    "dois": [
+      "10.1002/xrs.70125",
+      "10.1063/5.0276981",
+      "10.15372/pmtf202515747"
+    ]
+  },
+  {
+    "short": {
+      "ru": "Численное моделирование волн",
+      "en": "Numerical wave modelling"
+    },
+    "field": {
+      "ru": "Вычислительная гидродинамика",
+      "en": "Computational fluid dynamics"
+    },
+    "question": {
+      "ru": "Как воспроизводить генерацию и распространение волн со свободной поверхностью в численном бассейне и проверять модели экспериментально?",
+      "en": "How can free-surface wave generation and propagation be reproduced numerically and validated experimentally?"
+    },
+    "methods": [
+      {
+        "ru": "Метод сглаженных частиц (SPH)",
+        "en": "Smoothed particle hydrodynamics (SPH)"
+      },
+      {
+        "ru": "Лабораторный волновой бассейн",
+        "en": "Laboratory wave tank"
+      },
+      {
+        "ru": "Сопоставление численного и экспериментального решения",
+        "en": "Numerical–experimental comparison"
+      }
+    ],
+    "result": {
+      "ru": "Разработка вычислительной модели волнового бассейна и её экспериментальная проверка.",
+      "en": "Development and experimental validation of a numerical wave-tank model."
+    },
+    "ongoing": true,
+    "figures": [
+      {
+        "image": "photo_2026-07-25_13-52-32.jpg",
+        "caption": {
+          "ru": "Экспериментальный волновой бассейн.",
+          "en": "Experimental wave tank."
+        }
+      },
+      {
+        "image": "collage5.jpg",
+        "caption": {
+          "ru": "Последовательность состояний волнового поля в SPH-модели.",
+          "en": "Sequence of wave-field states in an SPH model."
+        }
+      }
+    ],
+    "dois": []
+  },
+  {
+    "short": {
+      "ru": "Нелинейные волны и частицы",
+      "en": "Nonlinear waves and particles"
+    },
+    "field": {
+      "ru": "Гидродинамика и волновая турбулентность",
+      "en": "Hydrodynamics and wave turbulence"
+    },
+    "question": {
+      "ru": "Как волновое движение влияет на формирование, перенос и пространственную сегрегацию кластеров частиц?",
+      "en": "How does wave motion affect particle clustering, transport and spatial segregation?"
+    },
+    "methods": [
+      {
+        "ru": "Численное моделирование движения частиц",
+        "en": "Numerical modelling of particle motion"
+      },
+      {
+        "ru": "Анализ пространственных распределений",
+        "en": "Analysis of spatial distributions"
+      },
+      {
+        "ru": "Идентификация кластеров",
+        "en": "Cluster identification"
+      }
+    ],
+    "result": {
+      "ru": "Исследование механизмов кластеризации и дрейфа; разработка методов количественного анализа пространственной структуры скоплений.",
+      "en": "Investigation of clustering and drift mechanisms; development of quantitative analysis of aggregate spatial structure."
+    },
+    "ongoing": true,
+    "figures": [
+      {
+        "image": "Clusters.png",
+        "caption": {
+          "ru": "Идентификация кластеров при различных радиусах морфологического расширения.",
+          "en": "Cluster identification at different morphological dilation radii."
+        }
+      },
+      {
+        "image": "collage4.jpg",
+        "caption": {
+          "ru": "Материалы исследования волновой турбулентности и кластеризации.",
+          "en": "Research illustrations on wave turbulence and clustering."
+        }
+      }
+    ],
+    "dois": []
+  },
+  {
+    "short": {
+      "ru": "Высоковольтные генераторы",
+      "en": "High-voltage pulse generators"
+    },
+    "field": {
+      "ru": "Импульсная электродинамика",
+      "en": "Pulsed electrodynamics"
+    },
+    "question": {
+      "ru": "Как пространственная конфигурация проводников и магнитных материалов влияет на электродинамику компактных генераторов высоковольтных импульсов?",
+      "en": "How do conductor geometry and magnetic materials affect the electrodynamics of compact high-voltage pulse generators?"
+    },
+    "methods": [
+      {
+        "ru": "Моделирование электромагнитного поля",
+        "en": "Electromagnetic-field modelling"
+      },
+      {
+        "ru": "Анализ пространственной геометрии генераторов",
+        "en": "Analysis of generator geometry"
+      },
+      {
+        "ru": "Сопоставление конфигураций магнитных материалов",
+        "en": "Comparison of magnetic-material configurations"
+      }
+    ],
+    "result": {
+      "ru": "Опубликованы исследования спиральных генераторов с пространственно разделёнными индуктивной и ёмкостной частями и распределения магнитного поля в векторно-инверсионных генераторах.",
+      "en": "Studies of spiral generators with spatially separated inductive and capacitive parts and of magnetic-field distributions in vector-inversion generators have been published."
+    },
+    "figures": [
+      {
+        "image": "collage6.jpg",
+        "caption": {
+          "ru": "Временные зависимости и пространственные распределения магнитной индукции.",
+          "en": "Time histories and spatial distributions of magnetic flux density."
+        }
+      }
+    ],
+    "dois": [
+      "10.1134/S0021894424040023",
+      "10.1134/S154747712570116X",
+      "10.15372/PMTF202315409"
+    ]
+  },
+  {
+    "short": {
+      "ru": "Обратные задачи рентгеновской физики",
+      "en": "Inverse problems in X-ray physics"
+    },
+    "field": {
+      "ru": "Диагностика импульсных источников излучения",
+      "en": "Pulsed radiation source diagnostics"
+    },
+    "question": {
+      "ru": "Можно ли по интегральной кривой ослабления одновременно восстановить энергетический спектр и временную динамику анодного тока?",
+      "en": "Can the emission spectrum and time-dependent anode current be reconstructed simultaneously from an integral attenuation curve?"
+    },
+    "methods": [
+      {
+        "ru": "Разложение по базисным импульсам",
+        "en": "Basis-pulse decomposition"
+      },
+      {
+        "ru": "Кинематическая регуляризация",
+        "en": "Kinematic regularization"
+      },
+      {
+        "ru": "Физическая модель тормозного излучения и фильтрации",
+        "en": "Physical model of bremsstrahlung and filtration"
+      }
+    ],
+    "result": {
+      "ru": "Предложен расчётно-экспериментальный метод одновременного восстановления спектра и динамики тока, опубликованный в Review of Scientific Instruments.",
+      "en": "A computational–experimental method for simultaneous reconstruction of the spectrum and current dynamics was proposed and published in Review of Scientific Instruments."
+    },
+    "figures": [
+      {
+        "image": "spectrum-method.svg",
+        "caption": {
+          "ru": "Концептуальная схема метода восстановления (не экспериментальные данные).",
+          "en": "Conceptual reconstruction workflow (not experimental data)."
+        }
+      }
+    ],
+    "dois": [
+      "10.1063/5.0349535"
+    ]
+  }
+]

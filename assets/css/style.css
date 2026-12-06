@@ -339,3 +339,44 @@ footer .foot-wrap .mono{color:#c4d7e8!important}
 .visual-magnetic-panel .research-image-window img{position:absolute;width:100%;height:auto;top:0;left:0;transform:translateY(-45.3%)}
 .research-figure figcaption{color:var(--muted);font-size:.75rem;line-height:1.4;padding:0 14px 10px;text-align:center}
 @media(max-width:570px){.research-visual{height:200px}.visual-magnetic-panel .research-image-window{max-width:429px}}
+
+/* Academic research catalogue */
+.research-main{padding-top:44px;padding-bottom:64px}
+.research-page .pagehead{padding:44px 28px 46px}
+.research-page .pagehead h1{font-size:clamp(2rem,4vw,3rem)}
+.research-overview{padding-bottom:32px;scroll-margin-top:95px}
+.research-summary{max-width:86ch;color:var(--muted);margin:0 0 24px;line-height:1.7}
+.research-index-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px 26px;border-top:1px solid var(--line)}
+.research-index-list a{display:grid;grid-template-columns:32px 1fr 20px;align-items:center;gap:10px;padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none;font-weight:600;color:var(--ink)}
+.research-index-list a:hover{color:var(--arc-deep)}
+.research-num{font-family:"IBM Plex Mono",monospace;font-size:13px;font-weight:600;color:var(--arc-deep);font-variant-numeric:tabular-nums}
+.academic-project{scroll-margin-top:95px;background:var(--paper-2);border:1px solid var(--line);border-radius:12px;margin-bottom:30px;overflow:hidden}
+.academic-project-head{display:grid;grid-template-columns:32px 1fr;gap:16px;padding:30px 34px 24px;border-bottom:1px solid var(--line);border-top:3px solid var(--ink-2)}
+.academic-project-head>.research-num{margin-top:5px}
+.research-field{font-size:.76rem;font-weight:600;color:var(--arc-deep);letter-spacing:.045em;text-transform:uppercase;margin-bottom:8px}
+.academic-project h2{font-size:clamp(1.3rem,2.5vw,1.9rem);line-height:1.25;overflow-wrap:anywhere}
+.academic-project-content{padding:25px 34px 30px}
+.project-overview{margin:0 0 23px;font-size:1rem;line-height:1.7}
+.academic-project-content h3{font-size:1.02rem;line-height:1.4;margin:0 0 9px;color:var(--ink)}
+.academic-project-detail{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin:0 0 22px}
+.academic-project-detail section{border-top:1px solid var(--line);padding-top:17px}
+.academic-project-detail p,.academic-project-detail ul,.academic-results p{margin:0;color:var(--muted);font-size:.94rem;line-height:1.65}
+.academic-project-detail ul{padding-left:20px}
+.academic-results{border-left:3px solid var(--arc);background:#f4f7fa;padding:17px 20px;margin-bottom:24px}
+.academic-figures,.academic-references{margin:25px 0}
+.academic-figure-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.academic-figure-grid figure{margin:0;min-width:0;border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column;background:white}
+.academic-figure-grid figure:only-child{grid-column:1/-1;max-width:780px;width:100%;justify-self:center}
+.academic-figure-grid figure>a{display:flex;align-items:center;justify-content:center;padding:12px;background:white;min-height:180px;flex:1}
+.academic-figure-grid img{display:block;width:100%;height:auto;max-height:360px;object-fit:contain}
+.academic-figure-grid figure:only-child img{max-height:480px}
+.academic-figure-grid figcaption{font-size:.83rem;color:var(--muted);padding:12px 14px;border-top:1px solid var(--line);line-height:1.5}
+.academic-references ol{margin:0;padding-left:25px}
+.academic-references li{border-top:1px solid var(--line);padding:12px 0;font-size:.92rem}
+.research-reference>a:not(.doi){font-weight:600;color:var(--ink);text-decoration:none}
+.research-reference>a:hover{text-decoration:underline;color:var(--arc-deep)}
+.reference-authors{color:var(--muted)}
+.reference-venue{display:block;font-style:italic;color:var(--muted);margin:3px 0}
+.research-back{font-size:.84rem;color:var(--arc-deep);text-decoration:none;font-weight:600}
+.research-back:hover{text-decoration:underline}
+@media(max-width:680px){.research-main{padding-top:28px;padding-bottom:36px}.research-index-list,.academic-project-detail,.academic-figure-grid{grid-template-columns:1fr}.academic-project-head{padding:22px 18px;grid-template-columns:25px 1fr;gap:8px}.academic-project-content{padding:20px 18px}.academic-figure-grid figure>a{min-height:0}.academic-figure-grid img{max-height:440px}}

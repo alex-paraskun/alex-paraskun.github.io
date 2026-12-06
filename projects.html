@@ -7,12 +7,12 @@
 {% include head.html %}
 <title>Проекты — Параскун А.Г.</title>
 </head>
-<body>
+<body class="research-page">
 
 <div class="topbar">
   <a class="brand" href="{{ '/' | relative_url }}">← <span data-i18n="back">Профиль</span></a>
   <nav class="topnav">
-    <a href="{{ '/' | relative_url }}#focus" data-i18n="nav_focus">Направление</a>
+    <a href="#research-index" data-i18n="nav_focus">Направления</a>
     <a href="{{ '/' | relative_url }}#articles" data-i18n="nav_pubs">Публикации</a>
   </nav>
   <div class="langswitch">
@@ -34,7 +34,12 @@
   </div>
 </header>
 
-<main style="padding-top:56px;padding-bottom:56px">
+<main class="research-main">
+  <section class="research-overview" id="research-index" aria-labelledby="research-index-title">
+    <div class="sec-head"><h2 id="research-index-title" data-i18n="index_h">Научные направления</h2></div>
+    <p class="research-summary" id="research-summary"></p>
+    <nav class="research-index-list" id="project-index" aria-label="Research projects"></nav>
+  </section>
   <div id="proj-list"></div>
 </main>
 
@@ -52,6 +57,9 @@
 var DATA = {
   PROFILE:  {{ site.data.profile  | jsonify }},
   PROJECTS: {{ site.data.projects | jsonify }},
+  DETAILS: {{ site.data.project_details | jsonify }},
+  FOCUS: {{ site.data.focus | jsonify }},
+  ARTICLES: {{ site.data.articles | jsonify }},
   IMG_BASE: {{ '/images/' | relative_url | jsonify }}
 };
 </script>
