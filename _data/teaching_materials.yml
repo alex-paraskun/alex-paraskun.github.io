@@ -287,3 +287,19 @@ courses:
         note:
           ru: Конспект семинара по математике (2 с.)
           en: Seminar notes in mathematics (2 pp.)
+      - title:
+          ru: "Семинар №26. Градиент и дивергенция"
+          en: "Seminar 26. Gradient and divergence"
+        href: files/teaching/med-math/seminar-26.pdf
+        type: pdf
+        note:
+          ru: Конспект семинара по математике (2 с.)
+          en: Seminar notes in mathematics (2 pp.)
+      - title:
+          ru: "Семинар №27. Экстремум функции многих переменных"
+          en: "Seminar 27. Extrema of functions of several variables"
+        href: files/teaching/med-math/seminar-27.pdf
+        type: pdf
+        note:
+          ru: Конспект семинара по математике (2 с.)
+          en: Seminar notes in mathematics (2 pp.)
