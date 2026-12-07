@@ -61,7 +61,7 @@ eigvals(Symmetric(H))</pre></details></section>
 <details><summary>2. Исследовать x²+4xy+y²</summary>D=−12: седло (0,0). Положительные A и C не гарантируют положительную определённость H.</details>
 <details><summary>3. Найти экстремумы x⁴−2x²+y²</summary>Стационарные точки (0,0), (±1,0). Первая — седло; две другие — глобальные минимумы −1, поскольку f=(x²−1)²+y²−1.</details>
 <details><summary>4. Исследовать x⁴+y⁶ и x⁴−y⁶</summary>В начале координат обе имеют D=0. Первая — строгий минимум, вторая — седло: на осях при ненулевом аргументе знаки противоположны.</details>
-<details><summary>5. Найти условные экстремумы x+2y при x²+y²=5</summary>Максимум 5 в (1,2), минимум −5 в (−1,−2). Проверьте с помощью ползунков p=1,q=2,R=√5 (точное значение R задайте в коде).</details>
+<details><summary>5. Найти условные экстремумы x+2y при x²+y²=5</summary>Максимум 5 в (1,2), минимум −5 в (−1,−2). Проверьте с помощью ползунков p=1, q=2 и R≈2,25; точное значение R=√5 задайте в Julia.</details>
 <details><summary>6. Найти глобальные экстремумы x²+y² на [−1,2]×[−1,1]</summary>Минимум 0 в (0,0); максимум 5 в (2,±1). На прямоугольнике сравниваем расстояния до начала координат.</details>
 </section>
 <section id="julia" class="card"><h2>08 / Выполнение вычислений в Julia и Pluto</h2><p>Установите <a href="https://julialang.org/downloads/">Julia</a>, откройте её консоль и выполните:</p><pre>import Pkg
@@ -88,7 +88,7 @@ window.addEventListener('DOMContentLoaded',()=>{
  el('quadresult').textContent='H = [['+fmt(2*a)+', '+fmt(c)+'], ['+fmt(c)+', '+fmt(2*b)+']] · D = '+fmt(D)+' · λ₁ = '+fmt(l1)+' · λ₂ = '+fmt(l2)+' · '+kind;
  surf('surface',f,'Квадратичная поверхность',[origin]);contour('contour',f);
  }
- function deg(){const i=val('deg'),fs=[(x,y)=>x**4+y**4,(x,y)=>-x**4-y**4,(x,y)=>x**4-y**4,(x,y)=>x*x], notes=['Строгий минимум: сумма неотрицательных слагаемых обращается в нуль только в начале координат.','Строгий максимум: функция отрицательна вне начала координат.','Седло: на оси x положительна, на оси y отрицательна.','Нестрогий минимум: f=0 на всей оси y.'];surf('degsurf',fs[i],'D = 0',[origin]);contour('degcontour',fs[i]);el('degresult').textContent=notes[i]}
+ function deg(){const i=val('deg'),fs=[(x,y)=>x**4+y**4,(x,y)=>-(x**4)-y**4,(x,y)=>x**4-y**4,(x,y)=>x*x], notes=['Строгий минимум: сумма неотрицательных слагаемых обращается в нуль только в начале координат.','Строгий максимум: функция отрицательна вне начала координат.','Седло: на оси x положительна, на оси y отрицательна.','Нестрогий минимум: f=0 на всей оси y.'];surf('degsurf',fs[i],'D = 0',[origin]);contour('degcontour',fs[i]);el('degresult').textContent=notes[i]}
  function lag(){const p=val('p'),q=val('q'),r=val('r'),n=Math.hypot(p,q),t=Array.from({length:181},(_,i)=>i*Math.PI/90);['p','q','r'].forEach(k=>el(k+'v').textContent=fmt(val(k)));
  const u=Array.from({length:35},(_,i)=>-3.3+6.6*i/34);
  let traces=[{type:'contour',x:u,y:u,z:u.map(y=>u.map(x=>p*x+q*y)),contours:{coloring:'lines'},colorscale:'Blues',showscale:false,hoverinfo:'skip',showlegend:false},{type:'scatter',x:t.map(v=>r*Math.cos(v)),y:t.map(v=>r*Math.sin(v)),mode:'lines',name:'Окружность',line:{color:'#002147',width:3}}];
@@ -96,7 +96,7 @@ window.addEventListener('DOMContentLoaded',()=>{
  plot('circle',traces,{title:{text:'Линии уровня и ограничение',font:{size:15}},xaxis:{title:'x',range:[-3.4,3.4]},yaxis:{title:'y',range:[-3.4,3.4],scaleanchor:'x'},showlegend:false});
  plot('angular',[{type:'scatter',x:t,y:t.map(v=>r*(p*Math.cos(v)+q*Math.sin(v))),mode:'lines',line:{color:'#006eaf'}}],{title:{text:'Функция вдоль окружности',font:{size:15}},xaxis:{title:'θ, рад'},yaxis:{title:'f'}});
  }
- let pending=false;function update(fn){return ()=>{if(!pending){pending=true;requestAnimationFrame(()=>{pending=false;fn()})}}}
+ function update(fn){let pending=false;return ()=>{if(!pending){pending=true;requestAnimationFrame(()=>{pending=false;fn()})}}}
  const qu=update(quad),la=update(lag);
  ['a','b','c'].forEach(k=>el(k).addEventListener('input',qu));['p','q','r'].forEach(k=>el(k).addEventListener('input',la));el('deg').addEventListener('change',deg);
  document.querySelectorAll('[data-values]').forEach(btn=>btn.addEventListener('click',()=>{btn.dataset.values.split(',').forEach((v,i)=>el(['a','b','c'][i]).value=v);quad()}));
