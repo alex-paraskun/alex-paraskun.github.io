@@ -303,3 +303,11 @@ courses:
         note:
           ru: Конспект семинара по математике (2 с.)
           en: Seminar notes in mathematics (2 pp.)
+      - title:
+          ru: "Семинар №27. Интерактивный урок — Julia и Pluto"
+          en: "Seminar 27. Interactive lesson — Julia and Pluto"
+        href: seminar-27-interactive.html
+        type: web
+        note:
+          ru: Теория, 3D-поверхности, критерий Гессе, метод Лагранжа, задачи и Pluto-ноутбук (на русском языке)
+          en: Theory, 3D surfaces, Hessian test, Lagrange multipliers, exercises and Pluto notebook (in Russian)
