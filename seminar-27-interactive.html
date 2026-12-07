@@ -5,9 +5,14 @@
 <head>
 {% include head.html %}
 <title>Семинар 27 — Экстремум функции многих переменных · Julia &amp; Pluto</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/contrib/auto-render.min.js"></script>
 <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" defer></script>
 <style>
 .lesson{padding-top:34px;padding-bottom:48px}.lesson section{scroll-margin-top:75px;margin-bottom:30px}.lesson h2{font-size:1.65rem;margin-bottom:14px}.lesson h3{font-size:1.15rem;margin:20px 0 8px}.lesson p{margin:8px 0 16px}.lesson .card{margin:12px 0}.lesson a{color:var(--arc)}.lesson .actions,.lesson .presets,.lesson .toc{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}.lesson .actions a,.lesson button{font:inherit;background:white;border:1px solid var(--line);color:var(--ink);padding:8px 14px;border-radius:6px;cursor:pointer;text-decoration:none}.lesson .actions a:first-child{background:var(--ink);color:white}.lesson button:hover,.lesson button:focus-visible{border-color:var(--arc);background:#eaf4fb}.lesson .toc a{font-size:.88rem;text-decoration:none;padding:5px 10px;border:1px solid var(--line);border-radius:5px;background:white}.lesson .controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}.lesson label{display:block;font-weight:600}.lesson input[type=range]{width:100%;accent-color:var(--arc)}.lesson output{float:right;font-family:"IBM Plex Mono",monospace}.lesson select{font:inherit;width:100%;padding:8px;border:1px solid var(--line);border-radius:5px}.lesson .formula{font-family:"IBM Plex Sans",sans-serif;font-size:1.12rem;text-align:center;background:#f4f7f9;padding:13px;border-left:3px solid var(--arc);overflow-wrap:anywhere;margin:14px 0}.lesson .plotgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.lesson .plot{height:360px;min-width:0}.lesson .result{padding:12px;background:#eef5f9;border-left:3px solid var(--arc);font-variant-numeric:tabular-nums}.lesson table{width:100%;border-collapse:collapse;font-size:.95rem}.lesson th,.lesson td{text-align:left;border-bottom:1px solid var(--line);padding:9px}.lesson pre{white-space:pre-wrap;background:#002147;color:#eaf5ff;padding:16px;border-radius:7px;font-size:.85rem}.lesson details{padding:12px 0;border-top:1px solid var(--line)}.lesson summary{cursor:pointer;font-weight:600}.lesson .muted{color:var(--muted);font-size:.9rem}.lesson .tag{margin:0 0 12px}.lesson li{margin:7px 0}@media(max-width:720px){.lesson .plotgrid{grid-template-columns:1fr}.lesson .plot{height:330px}.lesson{padding-left:14px;padding-right:14px}.lesson .card{padding:14px}.topbar .topnav{display:none}}
+.lesson .formula{overflow-x:auto;overflow-wrap:normal;padding:16px 12px;border-radius:4px}.lesson .katex-display{margin:.35em 0}.lesson .formula .katex{font-size:1.14em}.lesson .result .katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0}.lesson .result .katex{font-size:1.08em}.lesson .result .classification{display:block;margin-top:8px;font-weight:600}.lesson .math-inline{white-space:normal}
+@media(max-width:720px){.lesson .formula .katex{font-size:1em}.lesson .formula{text-align:left;padding:12px 8px}.lesson .katex-display>.katex{text-align:center}}
 </style>
 </head>
 <body>
@@ -16,53 +21,53 @@
 <main class="lesson">
 <div class="actions"><a href="files/teaching/med-math/seminar-27-pluto.jl" download>Скачать Pluto-ноутбук (.jl)</a><a href="files/teaching/med-math/seminar-27.pdf">Конспект семинара (PDF)</a><a href="#julia">Как запустить Julia</a></div>
 <p class="muted">Веб-демонстрации на этой странице выполняют эквивалентные вычисления на JavaScript (Plotly). Реактивный исходный ноутбук для Julia и Pluto доступен отдельно. Для работы графиков в браузере требуется загрузка Plotly.</p>
-<nav class="toc" aria-label="Содержание"><a href="#theory">1. Теория</a><a href="#quadratic">2. Гессе</a><a href="#worked">3. Примеры</a><a href="#degenerate">4. D = 0</a><a href="#lagrange">5. Лагранж</a><a href="#boundary">6. Граница</a><a href="#practice">7. Задания</a><a href="#julia">8. Julia</a></nav>
+<nav class="toc" aria-label="Содержание"><a href="#theory">1. Теория</a><a href="#quadratic">2. Гессе</a><a href="#worked">3. Примеры</a><a href="#degenerate">4. \(D=0\)</a><a href="#lagrange">5. Лагранж</a><a href="#boundary">6. Граница</a><a href="#practice">7. Задания</a><a href="#julia">8. Julia</a></nav>
 <section id="theory" class="card"><h2>01 / Что такое экстремум?</h2>
-<p>Функция двух переменных z=f(x,y) задаёт поверхность. Локальный минимум — точка, в некоторой окрестности которой все значения функции не меньше значения в этой точке. Локальный максимум определяется обратным неравенством. Экстремум строгий, если для всех остальных точек окрестности неравенство строгое.</p>
-<div class="formula">Минимум: f(x₀,y₀) ≤ f(x,y) &nbsp; · &nbsp; Максимум: f(x₀,y₀) ≥ f(x,y)</div>
+<p>Функция двух переменных \(z=f(x,y)\) задаёт поверхность. Локальный минимум — точка, в некоторой окрестности которой все значения функции не меньше значения в этой точке. Локальный максимум определяется обратным неравенством. Экстремум строгий, если для всех остальных точек окрестности неравенство строгое.</p>
+<div class="formula">\[\begin{aligned}\text{Минимум:}\quad f(x_0,y_0)&\le f(x,y)\\[4pt]\text{Максимум:}\quad f(x_0,y_0)&\ge f(x,y)\end{aligned}\]</div>
 <p>Если f дифференцируема во внутренней точке области и имеет там экстремум, то обе частные производные равны нулю. Геометрически касательная плоскость горизонтальна. Но горизонтальная касательная плоскость возможна и у седла.</p>
-<div class="formula">∇f = (fₓ, fᵧ) = (0,0)</div>
-<h3>Критерий второго порядка</h3><p>Пусть f дважды непрерывно дифференцируема, p — стационарная точка, A=fₓₓ(p), B=fₓᵧ(p), C=fᵧᵧ(p). Формула Тейлора для малых приращений h,k:</p>
-<div class="formula">f(p+(h,k))−f(p) = ½(Ah²+2Bhk+Ck²)+o(h²+k²)</div>
-<p>Квадратичная часть описывает кривизну поверхности. Матрица Гессе H = [[A,B],[B,C]], её определитель D=AC−B². Если оба собственных значения H положительны, поверхность возрастает во всех направлениях; если оба отрицательны — убывает. При разных знаках возникает седло.</p>
-<table><thead><tr><th>Условие</th><th>Тип точки</th></tr></thead><tbody><tr><td>D &gt; 0, A &gt; 0</td><td>Строгий локальный минимум</td></tr><tr><td>D &gt; 0, A &lt; 0</td><td>Строгий локальный максимум</td></tr><tr><td>D &lt; 0</td><td>Седловая точка</td></tr><tr><td>D = 0</td><td>Требуется дополнительное исследование</td></tr></tbody></table></section>
+<div class="formula">\[\nabla f(x_0,y_0)=\begin{pmatrix}\dfrac{\partial f}{\partial x}\\[4pt]\dfrac{\partial f}{\partial y}\end{pmatrix}_{(x_0,y_0)}=\begin{pmatrix}0\\0\end{pmatrix}\]</div>
+<h3>Критерий второго порядка</h3><p>Пусть f дважды непрерывно дифференцируема, p — стационарная точка, \(A=f_{xx}(p),\ B=f_{xy}(p),\ C=f_{yy}(p)\). Формула Тейлора для малых приращений h,k:</p>
+<div class="formula">\[\begin{aligned}f(p+(h,k))-f(p)&=\frac12(Ah^2+2Bhk+Ck^2)\\&\quad+o(h^2+k^2).\end{aligned}\]</div>
+<p>Квадратичная часть описывает кривизну поверхности. Матрица Гессе и её определитель:</p><div class="formula">\[H=\begin{pmatrix}A&B\\B&C\end{pmatrix},\qquad D=\det H=AC-B^2.\]</div><p>Если оба собственных значения \(H\) положительны, значения функции вблизи стационарной точки больше её значения в этой точке; если оба отрицательны — меньше. При разных знаках возникает седло.</p>
+<table><thead><tr><th>Условие</th><th>Тип точки</th></tr></thead><tbody><tr><td>\(D&gt;0,\ A&gt;0\)</td><td>Строгий локальный минимум</td></tr><tr><td>\(D&gt;0,\ A&lt;0\)</td><td>Строгий локальный максимум</td></tr><tr><td>\(D&lt;0\)</td><td>Седловая точка</td></tr><tr><td>\(D=0\)</td><td>Требуется дополнительное исследование</td></tr></tbody></table></section>
 <section id="quadratic" class="card"><h2>02 / Лаборатория: меняем форму поверхности</h2>
-<div class="formula">f(x,y) = ax² + by² + cxy</div>
+<div class="formula">\[f(x,y)=ax^2+by^2+cxy\]</div>
 <p>Изменяйте коэффициенты. Вращайте 3D-график мышью или пальцем, сравнивайте с линиями уровня. Предскажите тип точки до просмотра ответа.</p>
-<div class="presets"><button data-values="1,1,0">Минимум</button><button data-values="-1,-1,0">Максимум</button><button data-values="1,-1,0">Седло</button><button data-values="1,1,2">D = 0</button><button data-values="1,1,3">Смешанный член</button></div>
+<div class="presets"><button data-values="1,1,0">Минимум</button><button data-values="-1,-1,0">Максимум</button><button data-values="1,-1,0">Седло</button><button data-values="1,1,2">\(D=0\)</button><button data-values="1,1,3">Смешанный член</button></div>
 <div class="controls"><label>a <output id="av"></output><input id="a" type="range" min="-2" max="2" step=".25" value="1"></label><label>b <output id="bv"></output><input id="b" type="range" min="-2" max="2" step=".25" value="1"></label><label>c <output id="cv"></output><input id="c" type="range" min="-4" max="4" step=".25" value="0"></label></div>
 <div class="plotgrid"><div id="surface" class="plot" aria-label="Трёхмерная поверхность"></div><div id="contour" class="plot" aria-label="Линии уровня"></div></div><div id="quadresult" class="result" aria-live="polite"></div>
-<h3>Почему смешанный член важен?</h3><p>При a=b=1 и c=3 вдоль y=x функция равна 5x², а вдоль y=−x равна −x². Следовательно, (0,0) — седловая точка, хотя fₓₓ и fᵧᵧ положительны. При c=2 имеем (x+y)² и целую прямую нестрогих минимумов.</p>
+<h3>Почему смешанный член важен?</h3><p>При \(a=b=1\) и \(c=3\) вдоль \(y=x\) функция равна \(5x^2\), а вдоль \(y=-x\) равна \(-x^2\). Следовательно, \((0,0)\) — седловая точка, хотя \(f_{xx}\) и \(f_{yy}\) положительны. При \(c=2\) имеем \((x+y)^2\) и целую прямую нестрогих минимумов.</p>
 <details><summary>Код Julia для этого эксперимента</summary><pre>using ForwardDiff, LinearAlgebra
 f(v) = a*v[1]^2 + b*v[2]^2 + c*v[1]*v[2]
 H = ForwardDiff.hessian(f, [0.0, 0.0])
 D = det(H)
 eigvals(Symmetric(H))</pre></details></section>
 <section id="worked" class="card"><h2>03 / Разобранные примеры</h2>
-<h3>Пример 1. Найти минимум</h3><div class="formula">f=x²+2y²−4x+8y+3</div>
-<ol><li>Вычисляем производные: fₓ=2x−4; fᵧ=4y+8.</li><li>Решаем систему: x=2, y=−2.</li><li>Вычисляем A=2, B=0, C=4; D=8&gt;0, A&gt;0.</li><li>Получаем строгий минимум (2,−2), f=−9.</li></ol>
-<p>Дополнение до квадратов даёт (x−2)²+2(y+2)²−9, поэтому минимум не только локальный, но и глобальный.</p>
-<h3>Пример 2. Несколько стационарных точек</h3><div class="formula">h=x³−3x+y²</div><p>hₓ=3x²−3, hᵧ=2y. Стационарные точки (1,0) и (−1,0). D=12x. Первая — локальный минимум, вторая — седло. Глобального минимума на всей плоскости нет: при x→−∞ и y=0 функция стремится к −∞.</p><div id="multiple" class="plot" aria-label="Поверхность с двумя стационарными точками"></div>
+<h3>Пример 1. Найти минимум</h3><div class="formula">\[f(x,y)=x^2+2y^2-4x+8y+3\]</div>
+<ol><li>Вычисляем производные:<div class="formula">\[\begin{cases}f_x=2x-4=0,\\f_y=4y+8=0.\end{cases}\]</div></li><li>Решаем систему: \(x=2,\ y=-2\).</li><li>Вычисляем матрицу Гессе:<div class="formula">\[H=\begin{pmatrix}2&0\\0&4\end{pmatrix},\qquad D=8>0,\quad A>0.\]</div></li><li>Получаем строгий минимум \((2,-2)\), \(f=-9\).</li></ol>
+<p>Дополнение до квадратов даёт:<div class="formula">\[f(x,y)=(x-2)^2+2(y+2)^2-9\]</div>Поэтому минимум не только локальный, но и глобальный.</p>
+<h3>Пример 2. Несколько стационарных точек</h3><div class="formula">\[h(x,y)=x^3-3x+y^2\]</div><p>\(h_x=3x^2-3\), \(h_y=2y\). Стационарные точки \((1,0)\) и \((-1,0)\). \(D=12x\). Первая — локальный минимум, вторая — седло. Глобального минимума на всей плоскости нет: при \(x\to-\infty\) и y=0 функция стремится к −∞.</p><div id="multiple" class="plot" aria-label="Поверхность с двумя стационарными точками"></div>
 </section>
-<section id="degenerate" class="card"><h2>04 / Вырожденная стационарная точка</h2><p>Если D=0, исследуйте знак f(x,y)−f(0,0) непосредственно, по разложению или по подходящим путям. Совпадение знака вдоль нескольких прямых само по себе не доказывает минимум.</p>
+<section id="degenerate" class="card"><h2>04 / Вырожденная стационарная точка</h2><p>Если \(D=0\), исследуйте знак \(f(x,y)-f(0,0)\) непосредственно, по разложению или по подходящим путям. Совпадение знака вдоль нескольких прямых само по себе не доказывает минимум.</p>
 <label>Функция<select id="deg"><option value="0">x⁴+y⁴</option><option value="1">−x⁴−y⁴</option><option value="2">x⁴−y⁴</option><option value="3">x²</option></select></label><div class="plotgrid"><div id="degsurf" class="plot"></div><div id="degcontour" class="plot"></div></div><div id="degresult" class="result" aria-live="polite"></div>
 </section>
 <section id="lagrange" class="card"><h2>05 / Условный экстремум: множители Лагранжа</h2>
-<p>Найдём экстремумы f=px+qy на окружности G=x²+y²−R²=0, R&gt;0. Теперь сравниваются только точки окружности. В экстремуме производная в касательном направлении равна нулю: градиенты функции и ограничения параллельны.</p>
-<div class="formula">∇f=μ∇G &nbsp; ⇒ &nbsp; p=2μx, q=2μy, x²+y²=R²</div>
-<p>Если (p,q) ≠ (0,0), то 4μ²R²=p²+q². Получаем точки ±R(p,q)/√(p²+q²) и значения ±R√(p²+q²). При p=q=0 функция постоянна. Поскольку окружность компактна, эти экстремумы глобальны на ней.</p>
+<p>Найдём экстремумы \(f=px+qy\) на окружности \(G=x^2+y^2-R^2=0\), \(R&gt;0\). Теперь сравниваются только точки окружности. В экстремуме производная в касательном направлении равна нулю: градиенты функции и ограничения параллельны.</p>
+<div class="formula">\[\nabla f=\mu\nabla G\quad\Longrightarrow\quad\begin{cases}p=2\mu x,\\q=2\mu y,\\x^2+y^2=R^2.\end{cases}\]</div>
+<p>Если \((p,q)\ne(0,0)\), то \(4\mu^2R^2=p^2+q^2\). Получаем точки и значения функции:</p><div class="formula">\[\begin{aligned}(x_{\pm},y_{\pm})&=\pm\frac{R(p,q)}{\sqrt{p^2+q^2}},\\ f_{\max/\min}&=\pm R\sqrt{p^2+q^2}.\end{aligned}\]</div><p> При \(p=q=0\) функция постоянна. Поскольку окружность компактна, эти экстремумы глобальны на ней.</p>
 <div class="controls"><label>p <output id="pv"></output><input type="range" id="p" min="-3" max="3" step=".25" value="2"></label><label>q <output id="qv"></output><input type="range" id="q" min="-3" max="3" step=".25" value="1"></label><label>R <output id="rv"></output><input type="range" id="r" min=".5" max="3" step=".25" value="2"></label></div>
 <div class="plotgrid"><div id="circle" class="plot"></div><div id="angular" class="plot"></div></div><div class="result" id="lagresult" aria-live="polite"></div>
-<p>Левый график показывает линии уровня и окружность; правая диаграмма показывает f(R cos θ,R sin θ). В точках касания линии уровня с окружностью достигаются максимум и минимум.</p>
+<p>Левый график показывает линии уровня и окружность; правая диаграмма показывает \(f(R\cos\theta,R\sin\theta)\). В точках касания линии уровня с окружностью достигаются максимум и минимум.</p>
 </section>
-<section id="boundary" class="card"><h2>06 / Глобальные экстремумы на ограниченной области</h2><p>Непрерывная функция на непустом компактном множестве достигает минимума и максимума. Проверяем внутренние стационарные точки, гладкие участки границы и углы; затем сравниваем значения. Например, f=x²+y² на диске x²+y²≤4 имеет минимум 0 в центре и максимум 4 на всей окружности.</p><p>Приложение к медицине: в учебной модели можно минимизировать квадратичную ошибку подгонки двух параметров фармакокинетической кривой. Гессе помогает исследовать локальную кривизну функции ошибки; физически допустимые ограничения параметров требуют проверки границы. Это математический пример, не клиническая рекомендация.</p></section>
+<section id="boundary" class="card"><h2>06 / Глобальные экстремумы на ограниченной области</h2><p>Непрерывная функция на непустом компактном множестве достигает минимума и максимума. Проверяем внутренние стационарные точки, гладкие участки границы и углы; затем сравниваем значения. Например, f=\(x^2+y^2\) на диске \(x^2+y^2\le4\) имеет минимум 0 в центре и максимум 4 на всей окружности.</p><p>Приложение к медицине: в учебной модели можно минимизировать квадратичную ошибку подгонки двух параметров фармакокинетической кривой. Гессе помогает исследовать локальную кривизну функции ошибки; физически допустимые ограничения параметров требуют проверки границы. Это математический пример, не клиническая рекомендация.</p></section>
 <section id="practice" class="card"><h2>07 / Самостоятельная работа</h2><p>Сначала решите аналитически, затем проверьте результат в Pluto. Ответы раскрываются по одному.</p>
-<details><summary>1. Найти экстремум x²+3y²−2x+6y</summary>fₓ=2x−2, fᵧ=6y+6, D=12. Глобальный минимум (1,−1), значение −4.</details>
-<details><summary>2. Исследовать x²+4xy+y²</summary>D=−12: седло (0,0). Положительные A и C не гарантируют положительную определённость H.</details>
-<details><summary>3. Найти экстремумы x⁴−2x²+y²</summary>Стационарные точки (0,0), (±1,0). Первая — седло; две другие — глобальные минимумы −1, поскольку f=(x²−1)²+y²−1.</details>
-<details><summary>4. Исследовать x⁴+y⁶ и x⁴−y⁶</summary>В начале координат обе имеют D=0. Первая — строгий минимум, вторая — седло: на осях при ненулевом аргументе знаки противоположны.</details>
-<details><summary>5. Найти условные экстремумы x+2y при x²+y²=5</summary>Максимум 5 в (1,2), минимум −5 в (−1,−2). Проверьте с помощью ползунков p=1, q=2 и R≈2,25; точное значение R=√5 задайте в Julia.</details>
-<details><summary>6. Найти глобальные экстремумы x²+y² на [−1,2]×[−1,1]</summary>Минимум 0 в (0,0); максимум 5 в (2,±1). На прямоугольнике сравниваем расстояния до начала координат.</details>
+<details><summary>1. Найти экстремум \(x^2+3y^2-2x+6y\)</summary>\(f_x=2x-2\), \(f_y=6y+6\), \(D=12\). Глобальный минимум \((1,-1)\), значение −4.</details>
+<details><summary>2. Исследовать \(x^2+4xy+y^2\)</summary>\(D=-12\): седло \((0,0)\). Положительные A и C не гарантируют положительную определённость H.</details>
+<details><summary>3. Найти экстремумы \(x^4-2x^2+y^2\)</summary>Стационарные точки \((0,0)\), \((\pm1,0)\). Первая — седло; две другие — глобальные минимумы −1, поскольку f=\((x^2-1)^2+y^2-1\).</details>
+<details><summary>4. Исследовать \(x^4+y^6\) и \(x^4-y^6\)</summary>В начале координат обе имеют \(D=0\). Первая — строгий минимум, вторая — седло: на осях при ненулевом аргументе знаки противоположны.</details>
+<details><summary>5. Найти условные экстремумы \(x+2y\) при \(x^2+y^2=5\)</summary>Максимум 5 в \((1,2)\), минимум −5 в \((-1,-2)\). Проверьте с помощью ползунков \(p=1,\ q=2\) и R≈2,25; точное значение \(R=\sqrt5\) задайте в Julia.</details>
+<details><summary>6. Найти глобальные экстремумы \(x^2+y^2\) на \([-1,2]\times[-1,1]\)</summary>Минимум 0 в \((0,0)\); максимум 5 в \((2,\pm1)\). На прямоугольнике сравниваем расстояния до начала координат.</details>
 </section>
 <section id="julia" class="card"><h2>08 / Выполнение вычислений в Julia и Pluto</h2><p>Установите <a href="https://julialang.org/downloads/">Julia</a>, откройте её консоль и выполните:</p><pre>import Pkg
 Pkg.add("Pluto")
@@ -72,6 +77,7 @@ Pluto.run()</pre><p>Скачайте <a href="files/teaching/med-math/seminar-27
 <footer><div class="foot-wrap"><div>А. Г. Параскун · Математика для студентов-медиков, НГУ</div><div class="flinks"><a href="teaching.html">← К материалам курса</a></div></div></footer>
 <script>
 window.addEventListener('DOMContentLoaded',()=>{
+ if(window.renderMathInElement) renderMathInElement(document.querySelector('.lesson'),{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});
  const el=id=>document.getElementById(id), val=id=>Number(el(id).value), fmt=x=>Number(x.toFixed(3)).toString();
  const xs=Array.from({length:45},(_,i)=>-2+i/11), cfg={responsive:true,displaylogo:false}, axes={xaxis:{title:'x'},yaxis:{title:'y'}};
  const base={margin:{l:52,r:25,t:38,b:48},paper_bgcolor:'white',font:{family:'IBM Plex Sans, sans-serif',color:'#002147'},uirevision:'keep'};
@@ -85,7 +91,13 @@ window.addEventListener('DOMContentLoaded',()=>{
  const f=(x,y)=>a*x*x+b*y*y+c*x*y;
  let kind=D<0?'Седловая точка':D>0?(a>0?'Строгий минимум':'Строгий максимум'):'D = 0: общий критерий не решает задачу';
  if(D===0)kind+='; для этой квадратичной формы: '+(a===0&&b===0&&c===0?'функция постоянна':a+b>0?'нестрогий минимум': 'нестрогий максимум');
- el('quadresult').textContent='H = [['+fmt(2*a)+', '+fmt(c)+'], ['+fmt(c)+', '+fmt(2*b)+']] · D = '+fmt(D)+' · λ₁ = '+fmt(l1)+' · λ₂ = '+fmt(l2)+' · '+kind;
+ const target=el('quadresult');
+ if(window.katex){
+   target.replaceChildren();
+   const eq=document.createElement('div'), note=document.createElement('span');
+   note.className='classification';note.textContent=kind;target.append(eq,note);
+   katex.render('\\begin{aligned}H&=\\begin{pmatrix}'+fmt(2*a)+'&'+fmt(c)+'\\\\'+fmt(c)+'&'+fmt(2*b)+'\\end{pmatrix},\\quad D='+fmt(D)+'\\\\[4pt]\\lambda_1&='+fmt(l1)+',\\qquad\\lambda_2='+fmt(l2)+'\\end{aligned}',eq,{displayMode:true,throwOnError:false});
+ }else target.textContent='H = [['+fmt(2*a)+', '+fmt(c)+'], ['+fmt(c)+', '+fmt(2*b)+']] · D = '+fmt(D)+' · λ₁ = '+fmt(l1)+' · λ₂ = '+fmt(l2)+' · '+kind;
  surf('surface',f,'Квадратичная поверхность',[origin]);contour('contour',f);
  }
  function deg(){const i=val('deg'),fs=[(x,y)=>x**4+y**4,(x,y)=>-(x**4)-y**4,(x,y)=>x**4-y**4,(x,y)=>x*x], notes=['Строгий минимум: сумма неотрицательных слагаемых обращается в нуль только в начале координат.','Строгий максимум: функция отрицательна вне начала координат.','Седло: на оси x положительна, на оси y отрицательна.','Нестрогий минимум: f=0 на всей оси y.'];surf('degsurf',fs[i],'D = 0',[origin]);contour('degcontour',fs[i]);el('degresult').textContent=notes[i]}
