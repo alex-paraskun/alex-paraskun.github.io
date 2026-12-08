@@ -166,6 +166,7 @@ var DATA = {
   CONF:       {{ site.data.conferences  | jsonify }},
   AWARDS:     {{ site.data.awards       | jsonify }},
   PATENTS:    {{ site.data.patents      | jsonify }},
+  PATENT_IMAGE_PATHS: {{ site.static_files | where_exp: 'f', "f.path contains '/images/patent_'" | map: 'path' | jsonify }},
   MEDIA:      {{ site.data.media        | jsonify }},
   TEACHING:   {{ site.data.teaching     | jsonify }},
   REVIEWS:    {{ site.data.reviews      | jsonify }},
