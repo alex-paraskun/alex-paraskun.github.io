@@ -4,6 +4,39 @@
     ru: Свидетельство о государственной регистрации программы для ЭВМ
     en: Certificate of state registration of a computer program
   title:
+    ru: Программа численного расчёта распределения импульсного рентгеновского излучения по энергиям и времени
+    en: Software for numerical calculation of the energy and time distribution of pulsed X-ray radiation
+  number: "2026699068"
+  holder:
+    ru: Федеральное государственное бюджетное учреждение науки Институт гидродинамики им. М.А. Лаврентьева Сибирского отделения Российской академии наук
+    en: Lavrentyev Institute of Hydrodynamics, Siberian Branch of the Russian Academy of Sciences
+  authors:
+    ru: Параскун А.Г., Твердохлеб М.С., Скопцов Т.Н., Боровиков Н.С., Малков Д.А.
+    en: Paraskun A.G., Tverdokhleb M.S., Skoptsov T.N., Borovikov N.S., Malkov D.A.
+  application: "2026698928"
+  filed:
+    ru: 23.11.2026
+    en: 23 Nov 2026
+  registered:
+    ru: 07.12.2026
+    en: 07 Dec 2026
+  original_text:
+    authors: Параскун Александр Григорьевич (RU), Твердохлеб Марк Степанович (RU), Скопцов Тимофей Николаевич (RU), Боровиков Николай Сергеевич (RU), Малков Дарий Александрович (RU)
+  translation_en:
+    country: Russian Federation
+    heading: Certificate of State Registration of a Computer Program
+    holder: Federal State Budgetary Institution of Science, Lavrentyev Institute of Hydrodynamics of the Siberian Branch of the Russian Academy of Sciences (RU)
+    author: Alexandr Grigorievich Paraskun (RU), Mark Stepanovich Tverdokhleb (RU), Timofey Nikolaevich Skoptsov (RU), Nikolay Sergeevich Borovikov (RU), Dariy Alexandrovich Malkov (RU)
+    filed: 23 November 2026
+    registered: 7 December 2026
+    authority: Head of the Federal Service for Intellectual Property
+    signatory: Yu. S. Zubov
+    signature_note: The original document is electronically signed.
+
+- kind:
+    ru: Свидетельство о государственной регистрации программы для ЭВМ
+    en: Certificate of state registration of a computer program
+  title:
     ru: Калькулятор длительности рентгеновской вспышки и динамики анодного тока импульсной рентгеновской трубки
     en: Calculator for X-ray flash duration and anode current dynamics in a pulsed X-ray tube
   number: "2026691864"

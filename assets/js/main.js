@@ -152,7 +152,7 @@ function render() {
     var img = IMG(p.image), id = 'pat-' + i;
     var meta = T.pat_no + ' ' + p.number + (p.application ? ' · ' + T.pat_app + ' ' + T.pat_no + ' ' + p.application + (p.filed ? ' (' + T.pat_filed + ' ' + p.filed[LANG] + ')' : '') : '') + (p.registered ? ' · ' + T.pat_reg + ': ' + p.registered[LANG] : '');
     var detail = (p.holder ? '<div class="m">' + T.pat_holder + ': ' + p.holder[LANG] + '</div>' : '') + (p.authors ? '<div class="m">' + T.pat_authors + ': ' + markMe(p.authors[LANG]) + '</div>' : '');
-    var btn = p.image ? '<button type="button" class="pat-btn" aria-expanded="false" aria-controls="' + id + '" onclick="togglePat(this)">' + T.pat_show + '</button>' : '';
+    var btn = (p.image || p.translation_en) ? '<button type="button" class="pat-btn" aria-expanded="false" aria-controls="' + id + '" onclick="togglePat(this)">' + T.pat_show + '</button>' : '';
     var tr = p.translation_en;
     var translation = tr ? '<div class="pat-translation" lang="en">' +
       '<div class="pat-translation-label">' + (LANG === 'ru' ? 'Английский перевод · неофициальный' : 'English translation · unofficial') + '</div>' +
@@ -160,13 +160,15 @@ function render() {
       '<h3>' + tr.heading + '</h3><p class="pat-translation-number">No. ' + p.number + '</p>' +
       '<p class="pat-translation-title">' + p.title.en + '</p>' +
       '<dl><dt>Rights holder</dt><dd>' + tr.holder + '</dd>' +
-      '<dt>Author</dt><dd>' + tr.author + '</dd>' +
+      '<dt>' + (p.original_text ? 'Authors' : 'Author') + '</dt><dd>' + tr.author + '</dd>' +
       '<dt>Application No.</dt><dd>' + p.application + '</dd>' +
       '<dt>Filing date</dt><dd>' + tr.filed + '</dd>' +
       '<dt>Date of state registration in the Register of Computer Programs</dt><dd>' + tr.registered + '</dd></dl>' +
       '<p class="pat-translation-sign">' + tr.authority + '<br>' + tr.signatory + '</p>' +
       '<p class="pat-translation-note">' + tr.signature_note + '</p></div>' : '';
-    var fig = p.image ? '<div class="pat-img' + (tr ? ' pat-pair' : '') + '" id="' + id + '" hidden><div class="pat-original">' + (tr ? '<div class="pat-translation-label">' + (LANG === 'ru' ? 'Оригинал на русском языке' : 'Russian original') + '</div>' : '') + '<a href="' + img + '" target="_blank" rel="noopener"><img src="' + img + '" alt="' + p.title[LANG].replace(/"/g, '&quot;') + '" loading="lazy"></a><a class="pat-open" href="' + img + '" target="_blank" rel="noopener">' + T.pat_open + ' ↗</a></div>' + translation + '</div>' : '';
+    var original = p.image ? '<div class="pat-original">' + (tr ? '<div class="pat-translation-label">' + (LANG === 'ru' ? 'Оригинал на русском языке' : 'Russian original') + '</div>' : '') + '<a href="' + img + '" target="_blank" rel="noopener"><img src="' + img + '" alt="' + p.title[LANG].replace(/"/g, '&quot;') + '" loading="lazy"></a><a class="pat-open" href="' + img + '" target="_blank" rel="noopener">' + T.pat_open + ' ↗</a></div>' :
+      (p.original_text ? '<div class="pat-translation" lang="ru"><div class="pat-translation-label">' + (LANG === 'ru' ? 'Текст свидетельства · без скана' : 'Russian certificate transcription · no scan') + '</div><div class="pat-translation-country">Российская Федерация</div><h3>' + p.kind.ru + '</h3><p class="pat-translation-number">№ ' + p.number + '</p><p class="pat-translation-title">' + p.title.ru + '</p><dl><dt>Правообладатель</dt><dd>' + p.holder.ru + ' (RU)</dd><dt>Авторы</dt><dd>' + p.original_text.authors + '</dd><dt>Заявка №</dt><dd>' + p.application + '</dd><dt>Дата поступления</dt><dd>' + p.filed.ru + '</dd><dt>Дата государственной регистрации в Реестре программ для ЭВМ</dt><dd>' + p.registered.ru + '</dd></dl><p class="pat-translation-sign">Руководитель Федеральной службы по интеллектуальной собственности<br>Ю.С. Зубов</p></div>' : '');
+    var fig = (original || translation) ? '<div class="pat-img' + (original && translation ? ' pat-pair' : '') + '" id="' + id + '" hidden>' + original + translation + '</div>' : '';
     return '<li><span class="idx">' + String(i + 1).padStart(2, '0') + '</span><div class="pat-body"><div class="m pat-kind">' + p.kind[LANG] + '</div><div class="t">' + p.title[LANG] + '</div><div class="m">' + meta + '</div>' + detail + btn + fig + '</div></li>';
   }).join('');
   $('#media-list').innerHTML = (DATA.MEDIA || []).map(function (m, i) {
