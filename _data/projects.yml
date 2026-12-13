@@ -59,7 +59,7 @@
     ru: Разработка математических методов восстановления энергетических спектров наносекундных рентгеновских трубок и временной динамики анодного тока по измеренным кривым ослабления.
     en: Development of mathematical methods for reconstructing energy spectra of nanosecond X-ray tubes and time-dependent anode current from measured attenuation curves.
   photos:
-  - spectrum-method.svg
+  - spectrum_reconstruction.webp
   files:
   - label: Simultaneous reconstruction of emission spectra and anode current dynamics (Review of Scientific Instruments, 2026)
     href: https://doi.org/10.1063/5.0349535

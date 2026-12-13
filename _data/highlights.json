@@ -119,10 +119,10 @@
   "selected": [
     {
       "doi": "10.1063/5.0349535",
-      "image": "spectrum-method.svg",
+      "image": "spectrum_reconstruction.webp",
       "image_label": {
-        "ru": "Схема метода (не график экспериментальных данных)",
-        "en": "Method schematic (not experimental data)"
+        "ru": "Схема метода; графики условные, не экспериментальные данные",
+        "en": "Method illustration; schematic curves, not experimental data"
       },
       "desc": {
         "ru": "Метод разложения по базисным импульсам с кинематической регуляризацией для восстановления спектра и временной динамики тока.",

@@ -238,10 +238,10 @@
     },
     "figures": [
       {
-        "image": "spectrum-method.svg",
+        "image": "spectrum_reconstruction.webp",
         "caption": {
-          "ru": "Концептуальная схема метода восстановления (не экспериментальные данные).",
-          "en": "Conceptual reconstruction workflow (not experimental data)."
+          "ru": "Иллюстрация метода восстановления; графики условные, не экспериментальные данные.",
+          "en": "Illustration of the reconstruction method; schematic curves, not experimental data."
         }
       }
     ],
