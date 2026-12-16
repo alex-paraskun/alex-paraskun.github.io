@@ -324,10 +324,10 @@ courses:
           ru: Подробный конспект, решённые примеры и медицинская задача (4 с.)
           en: Extended notes, worked examples and a medical application (4 pp.)
       - title:
-          ru: "Семинар №29. Уравнения в полных дифференциалах. Линейные дифференциальные уравнения первого порядка"
-          en: "Seminar 29. Exact differential equations. First-order linear differential equations"
+          ru: "Семинар №29. Полные дифференциалы. Линейные ДУ первого и второго порядков"
+          en: "Seminar 29. Exact differential equations. First- and second-order linear equations"
         href: files/teaching/med-math/seminar-29.pdf
         type: pdf
         note:
-          ru: Подробный конспект, решённые примеры и медицинская модель (4 с.)
-          en: Extended notes, worked examples and a medical model (4 pp.)
+          ru: Теория, разобранные примеры и задачи на резонанс (4 с.)
+          en: Theory, worked examples and resonance exercises (4 pp.)
