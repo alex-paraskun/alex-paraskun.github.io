@@ -398,3 +398,18 @@ footer .foot-wrap .mono{color:#c4d7e8!important}
 .research-page .academic-references{overflow-wrap:anywhere}
 @media(max-width:850px){.research-page #proj-list{grid-template-columns:minmax(0,1fr);gap:20px}.research-page .academic-project-detail{grid-template-columns:repeat(2,minmax(0,1fr))}.research-page .academic-figure-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.research-page .academic-project-head{padding:20px 16px;gap:8px}.research-page .academic-project-content{padding:18px 16px 22px}.research-page .academic-project-detail,.research-page .academic-figure-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* Continuing professional education */
+.credential-heading{font-size:1.15rem;color:var(--ink);margin:0 0 16px}
+.credential-card h4,.credential-group h4{font-size:1.05rem;line-height:1.4;margin:8px 0 12px;color:var(--ink)}
+.credential-org{font-size:.8rem;font-weight:600;color:var(--arc-deep)}
+.credential-meta{display:block;font-size:.83rem;color:var(--muted);margin-top:5px}
+.credential-qualification{font-size:.9rem;margin-top:12px;font-weight:600}
+.training-heading{margin-top:30px}
+.credential-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+.credential-group{min-width:0}
+.credential-group ul{list-style:none;margin:0;padding:0}
+.credential-group li{border-top:1px solid var(--line);padding:12px 0}
+.credential-group li:last-child{padding-bottom:0}
+.credential-title{font-size:.95rem;line-height:1.5;display:block}
+@media(max-width:760px){.credential-groups{grid-template-columns:1fr}}

@@ -3,6 +3,7 @@ var I18N = {
     news_h: 'Последние новости', selected_h: 'Избранные публикации', all_pubs: 'Все публикации →', focus_more: 'Подробнее о научных интересах', cv_view: 'Академическое CV →', cv_download: 'Скачать CV (HTML) ↓', research_link: 'Подробнее →',
     brand: 'ПАРАСКУН <b>А.Г.</b>', nav_focus: 'Направление', nav_edu: 'Образование', nav_pubs: 'Публикации',
     nav_teach: 'Преподавание', nav_activity: 'Деятельность', nav_projects: 'Проекты →', nav_calculator: 'Калькулятор →', nav_electrostatics: 'Электростатика →', nav_teaching_materials: 'Материалы к курсам →',
+    additional_edu_h: 'Дополнительное образование', retraining_h: 'Профессиональная переподготовка', training_h: 'Повышение квалификации', credential_hours: 'акад. ч.', qualification_label: 'Квалификация',
     edu_h: 'Образование', qual_h: 'Квалификационные работы', aff_h: 'Аффилиации',
     art_h: 'Статьи в журналах', proc_h: 'Статьи в сборниках', abs_h: 'Тезисы докладов', book_h: 'Книги',
     conf_h: 'Доклады на конференциях', misc_h: 'Выступления в СМИ', teach_h: 'Преподавание курсов',
@@ -17,6 +18,7 @@ var I18N = {
     news_h: 'Latest news', selected_h: 'Selected publications', all_pubs: 'All publications →', focus_more: 'More about research interests', cv_view: 'Academic CV →', cv_download: 'Download CV (HTML) ↓', research_link: 'Explore research →',
     brand: 'PARASKUN <b>A.G.</b>', nav_focus: 'Focus', nav_edu: 'Education', nav_pubs: 'Publications',
     nav_teach: 'Teaching', nav_activity: 'Activity', nav_projects: 'Projects →', nav_calculator: 'Calculator →', nav_electrostatics: 'Electrostatics →', nav_teaching_materials: 'Course materials →',
+    additional_edu_h: 'Continuing professional education', retraining_h: 'Professional retraining diplomas', training_h: 'Professional development certificates', credential_hours: 'academic hours', qualification_label: 'Qualification',
     edu_h: 'Education', qual_h: 'Qualification works', aff_h: 'Affiliations',
     art_h: 'Journal articles', proc_h: 'Proceedings papers', abs_h: 'Conference abstracts', book_h: 'Books',
     conf_h: 'Conference reports', misc_h: 'Media appearances', teach_h: 'Teaching',
@@ -74,6 +76,20 @@ function renderHighlights() {
   }).join('');
 }
 
+function renderAdditionalEducation(){
+  var d=DATA.ADDITIONAL_EDU||{}, T=I18N[LANG], root=$('#additional-edu');
+  if(!root)return;
+  function local(v){return v&&v[LANG]||'';}
+  function esc(v){return String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+  var diplomas=d.diplomas||[], groups=d.groups||[];
+  $('#additional-edu-count').textContent=diplomas.length+groups.reduce(function(n,g){return n+g.items.length;},0);
+  root.innerHTML='<h3 class="credential-heading">'+T.retraining_h+'</h3><div class="grid2 credential-diplomas">'+diplomas.map(function(x){
+    return '<article class="card credential-card"><div class="credential-org">'+esc(local(x.org))+'</div><h4>'+esc(local(x.title))+'</h4><div class="credential-meta">'+esc(local(x.period))+'</div>'+(x.qualification?'<div class="credential-qualification">'+T.qualification_label+': '+esc(local(x.qualification))+'</div>':'')+'</article>';
+  }).join('')+'</div><h3 class="credential-heading training-heading">'+T.training_h+'</h3><div class="credential-groups">'+groups.map(function(g){
+    return '<section class="card credential-group"><h4>'+esc(local(g.org))+'</h4><ul>'+g.items.map(function(x){return '<li><span class="credential-title">'+esc(local(x.title))+'</span><span class="credential-meta">'+x.year+(x.hours?' · '+x.hours+' '+T.credential_hours:'')+'</span></li>';}).join('')+'</ul></section>';
+  }).join('')+'</div>';
+}
+
 function render() {
   var T = I18N[LANG];
   applyI18n();
@@ -118,6 +134,7 @@ function render() {
     else edu += '<div class="card"><div class="sub">' + e.year + '</div><h3>' + e.deg[LANG] + '</h3><div class="txt">' + e.org[LANG] + '</div></div>';
   });
   $('#edu-grid').innerHTML = edu;
+  renderAdditionalEducation();
 
   $('#qual-list').innerHTML = (DATA.QUALS || []).map(function (q, i) { return '<li><span class="idx">' + String(i + 1).padStart(2, '0') + '</span><div><div class="t">' + q.t[LANG] + '</div><div class="m">' + q.deg[LANG] + ' · ' + q.year + ' · ' + T.supervisor + ': ' + q.sup + '</div></div></li>'; }).join('');
 

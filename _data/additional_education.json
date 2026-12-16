@@ -1,0 +1,167 @@
+{
+  "diplomas": [
+    {
+      "title": {
+        "ru": "Инновационные технологии инженерно-физического образования",
+        "en": "Innovative technologies in engineering and physics education"
+      },
+      "year": 2025,
+      "hours": null,
+      "page": 1,
+      "org": {
+        "ru": "НИЯУ МИФИ",
+        "en": "National Research Nuclear University MEPhI"
+      },
+      "period": {
+        "ru": "Октябрь 2024 — апрель 2025",
+        "en": "October 2024 – April 2025"
+      }
+    },
+    {
+      "title": {
+        "ru": "Машинное обучение и нейронные сети",
+        "en": "Machine learning and neural networks"
+      },
+      "year": 2025,
+      "hours": null,
+      "page": 8,
+      "org": {
+        "ru": "Новосибирский государственный университет",
+        "en": "Novosibirsk State University"
+      },
+      "period": {
+        "ru": "Сентябрь 2024 — июнь 2025",
+        "en": "September 2024 – June 2025"
+      },
+      "qualification": {
+        "ru": "Системный аналитик",
+        "en": "Systems analyst"
+      }
+    }
+  ],
+  "groups": [
+    {
+      "org": {
+        "ru": "НИЯУ МИФИ",
+        "en": "National Research Nuclear University MEPhI"
+      },
+      "items": [
+        {
+          "title": {
+            "ru": "Методика преподавания физики в профильных классах и ведения проектно-исследовательской деятельности",
+            "en": "Methods of teaching physics in specialised classes and supervising project-based research"
+          },
+          "year": 2024,
+          "hours": 72,
+          "page": 2
+        },
+        {
+          "title": {
+            "ru": "Информационные технологии в проектной деятельности обучающихся",
+            "en": "Information technologies in students’ project-based activities"
+          },
+          "year": 2025,
+          "hours": 48,
+          "page": 3
+        },
+        {
+          "title": {
+            "ru": "Психология проектного обучения",
+            "en": "Psychology of project-based learning"
+          },
+          "year": 2025,
+          "hours": 48,
+          "page": 4
+        },
+        {
+          "title": {
+            "ru": "Основы научных исследований",
+            "en": "Fundamentals of scientific research"
+          },
+          "year": 2025,
+          "hours": 48,
+          "page": 5
+        },
+        {
+          "title": {
+            "ru": "Профессия «квантовый инженер»: научные, технологические, индустриальные вызовы и образовательная практика",
+            "en": "The quantum engineer profession: scientific, technological and industrial challenges and educational practice"
+          },
+          "year": 2024,
+          "hours": 20,
+          "page": 6
+        }
+      ]
+    },
+    {
+      "org": {
+        "ru": "Новосибирский государственный университет",
+        "en": "Novosibirsk State University"
+      },
+      "items": [
+        {
+          "title": {
+            "ru": "Компьютерное моделирование реагирующих потоков в программном комплексе ANSYS Fluent",
+            "en": "Computational modelling of reacting flows in ANSYS Fluent"
+          },
+          "year": 2025,
+          "hours": 72,
+          "page": 9
+        },
+        {
+          "title": {
+            "ru": "Курс по моделированию процессов теплообмена в CFD-пакете Ansys Fluent",
+            "en": "Modelling heat transfer processes in Ansys Fluent"
+          },
+          "year": 2025,
+          "hours": 72,
+          "page": 10
+        },
+        {
+          "title": {
+            "ru": "Базовый курс по моделированию динамики потоков в CFD-пакете Ansys Fluent",
+            "en": "Fundamentals of fluid dynamics modelling in Ansys Fluent"
+          },
+          "year": 2025,
+          "hours": 72,
+          "page": 11
+        },
+        {
+          "title": {
+            "ru": "Экономика технологического бизнеса",
+            "en": "Economics of technology business"
+          },
+          "year": 2024,
+          "hours": 46,
+          "page": 12
+        },
+        {
+          "title": {
+            "ru": "Управление высокотехнологичным проектом",
+            "en": "High-technology project management"
+          },
+          "year": 2024,
+          "hours": 24,
+          "page": 13
+        }
+      ]
+    },
+    {
+      "org": {
+        "ru": "Школа менеджера образования (Актион)",
+        "en": "School of Education Management (Action)"
+      },
+      "items": [
+        {
+          "title": {
+            "ru": "Технологии работы с неуспевающими и одарёнными обучающимися 5–11 классов",
+            "en": "Methods of working with underachieving and gifted students in grades 5–11"
+          },
+          "year": 2025,
+          "hours": 72,
+          "page": 7
+        }
+      ]
+    }
+  ]
+}
