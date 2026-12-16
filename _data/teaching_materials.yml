@@ -311,3 +311,11 @@ courses:
         note:
           ru: Теория, 3D-поверхности, критерий Гессе, метод Лагранжа, задачи и Pluto-ноутбук (на русском языке)
           en: Theory, 3D surfaces, Hessian test, Lagrange multipliers, exercises and Pluto notebook (in Russian)
+      - title:
+          ru: "Семинар №28. Дифференциальные уравнения первого порядка. Разделяющиеся переменные. Однородные уравнения"
+          en: "Seminar 28. First-order differential equations. Separable and homogeneous equations"
+        href: files/teaching/med-math/seminar-28.pdf
+        type: pdf
+        note:
+          ru: Подробный конспект, решённые примеры и медицинская задача (4 с.)
+          en: Extended notes, worked examples and a medical application (4 pp.)
