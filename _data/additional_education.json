@@ -101,6 +101,19 @@
       "items": [
         {
           "title": {
+            "ru": "Использование синхротронного излучения для решения задач материаловедения",
+            "en": "Applications of synchrotron radiation to materials science"
+          },
+          "year": 2026,
+          "hours": 72,
+          "period": {
+            "ru": "5 октября — 28 ноября 2026",
+            "en": "5 October – 28 November 2026"
+          },
+          "issued": "2026-11-28"
+        },
+        {
+          "title": {
             "ru": "Компьютерное моделирование реагирующих потоков в программном комплексе ANSYS Fluent",
             "en": "Computational modelling of reacting flows in ANSYS Fluent"
           },
