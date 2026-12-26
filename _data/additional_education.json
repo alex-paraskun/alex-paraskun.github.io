@@ -48,6 +48,32 @@
       "items": [
         {
           "title": {
+            "ru": "Современные подходы к анализу данных в ядерной физике и технике",
+            "en": "Modern approaches to data analysis in nuclear physics and technology"
+          },
+          "year": 2026,
+          "hours": 30,
+          "period": {
+            "ru": "25 ноября 2025 — 14 января 2026",
+            "en": "25 November 2025 – 14 January 2026"
+          },
+          "issued": "2026-01-14"
+        },
+        {
+          "title": {
+            "ru": "Моделирование ядерных излучений и детекторов в физике частиц и космических лучей",
+            "en": "Modelling nuclear radiation and detectors in particle and cosmic-ray physics"
+          },
+          "year": 2025,
+          "hours": 32,
+          "period": {
+            "ru": "20 октября — 28 ноября 2025",
+            "en": "20 October – 28 November 2025"
+          },
+          "issued": "2025-11-28"
+        },
+        {
+          "title": {
             "ru": "Методика преподавания физики в профильных классах и ведения проектно-исследовательской деятельности",
             "en": "Methods of teaching physics in specialised classes and supervising project-based research"
           },
