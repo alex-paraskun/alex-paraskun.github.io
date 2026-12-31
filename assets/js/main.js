@@ -11,7 +11,7 @@ var I18N = {
     activity_h: 'Деятельность', rev_h: 'Экспертные заключения', abs_show: 'Аннотация', abs_hide: 'Свернуть',
     foot_org: 'Институт гидродинамики им. М. А. Лаврентьева СО РАН · НГУ',
     foot_note: 'Данные профиля по состоянию на 2026 г.',
-    more: 'Показать все', less: 'Свернуть', supervisor: 'Руководитель', hours: 'часов', sem: 'семинары', prac: 'практикум'
+    more: 'Показать все', less: 'Свернуть', supervisor: 'Руководитель', hours: 'часов', sem: 'семинары', lect: 'лекции', prac: 'практикум'
     
   },
   en: {
@@ -26,7 +26,7 @@ var I18N = {
     activity_h: 'Activity', rev_h: 'Peer reviews', abs_show: 'Abstract', abs_hide: 'Collapse',
     foot_org: 'Lavrentyev Institute of Hydrodynamics SB RAS · Novosibirsk State University',
     foot_note: 'Profile data as of 2026.',
-    more: 'Show more', less: 'Less', supervisor: 'Supervisor', hours: 'hours', sem: 'seminars', prac: 'lab practicum'
+    more: 'Show more', less: 'Less', supervisor: 'Supervisor', hours: 'hours', sem: 'seminars', lect: 'lectures', prac: 'lab practicum'
   }
 };
 
